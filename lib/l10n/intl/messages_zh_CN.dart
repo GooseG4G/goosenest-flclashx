@@ -1067,6 +1067,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "配置文件已经修改，是否关闭自动更新？",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("设备标识"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage("设备型号"),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage("设备系统"),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage("系统版本"),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

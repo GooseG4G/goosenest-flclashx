@@ -1471,6 +1471,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "El perfil se ha modificado. ¿Desactivar la actualización automática?",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("Identidad"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage(
+      "Modelo",
+    ),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage(
+      "Sistema operativo",
+    ),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage(
+      "Versión del sistema",
+    ),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

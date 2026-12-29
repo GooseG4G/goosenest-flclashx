@@ -1,11 +1,11 @@
 script_template: inno_setup.iss
-app_id: D915C0D1-2F5B-4676-97D5-6D55F3EF45A4
-app_name: FlClashX
-publisher: pluralplay
-publisher_url: https://github.com/flclashx/FlClashX
-display_name: FlClashX
-executable_name: FlClashX.exe
-output_base_file_name: FlClashX.exe
+app_id: 3F4673D7-ACE7-4DB3-9A5E-84191922D0F5
+app_name: GooseNest FlClashX
+publisher: GooseNest
+publisher_url: https://github.com/GooseG4G/goosenest-flclashx
+display_name: GooseNest FlClashX
+executable_name: GooseNestFlClashX.exe
+output_base_file_name: GooseNestFlClashX.exe
 # Resolved against the project root: flutter_distributor turns this into an
 # absolute path via Directory.current.
 setup_icon_file: windows\runner\resources\app_icon.ico

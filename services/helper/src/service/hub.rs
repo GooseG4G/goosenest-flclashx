@@ -1545,7 +1545,7 @@ mod tests {
         for host in [
             "127.0.0.1:47890",
             "localhost:47890",
-            "FlClashXHelperService",
+            "GooseNestFlClashXHelperService",
         ] {
             let response = warp::test::request()
                 .path("/logs")

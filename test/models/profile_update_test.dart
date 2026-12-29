@@ -261,12 +261,42 @@ void main() {
       expect(fetch.sentHeaders, [device, device]);
     });
 
+    test('override only selected headers on every attempt', () async {
+      final fetch = _Fetcher({
+        _primary: _status(_primary, 503),
+        _moved: _answer('new'),
+      });
+      const custom = ProfileIdentity(
+        hwid: 'custom',
+        osVersion: '15',
+        deviceModel: 'Laptop',
+      );
+      await profile()
+          .copyWith(profileIdentity: custom)
+          .update(validate: valid, fetch: fetch.call, deviceHeaders: identity);
+      const expected = {
+        'x-hwid': 'custom',
+        'x-device-os': 'macOS',
+        'x-ver-os': '15',
+        'x-device-model': 'Laptop',
+      };
+      expect(fetch.sentHeaders, [expected, expected]);
+      expect(const ProfileIdentity().applyTo(device), device);
+      expect(
+        const ProfileIdentity(hwid: 'bad\r\nvalue').applyTo(device),
+        device,
+      );
+    });
+
     test('stay home when the profile has them off', () async {
       final fetch = _Fetcher({_primary: _answer('old')});
       var asked = false;
 
       await profile()
-          .copyWith(sendDeviceHeaders: false)
+          .copyWith(
+            sendDeviceHeaders: false,
+            profileIdentity: const ProfileIdentity(hwid: 'custom'),
+          )
           .update(
             validate: valid,
             fetch: fetch.call,

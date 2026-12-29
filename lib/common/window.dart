@@ -42,12 +42,10 @@ class Window implements WindowPort {
   }) async {
     if (!safeModeBuild) {
       if (system.isWindows) {
-        for (final scheme in protocolSchemes) {
-          protocol.register(scheme);
-        }
+        protocol.register(desktopScheme);
       }
       if (system.isLinux) {
-        unawaited(protocol.registerLinux(protocolSchemes));
+        unawaited(protocol.registerLinux([desktopScheme]));
       }
     }
     await desktopWindow.ensureInitialized();

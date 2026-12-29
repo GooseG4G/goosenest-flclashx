@@ -6,6 +6,22 @@ part of '../profile.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_ProfileIdentity _$ProfileIdentityFromJson(Map<String, dynamic> json) =>
+    _ProfileIdentity(
+      hwid: json['hwid'] as String?,
+      deviceOs: json['deviceOs'] as String?,
+      osVersion: json['osVersion'] as String?,
+      deviceModel: json['deviceModel'] as String?,
+    );
+
+Map<String, dynamic> _$ProfileIdentityToJson(_ProfileIdentity instance) =>
+    <String, dynamic>{
+      'hwid': instance.hwid,
+      'deviceOs': instance.deviceOs,
+      'osVersion': instance.osVersion,
+      'deviceModel': instance.deviceModel,
+    };
+
 _SubscriptionInfo _$SubscriptionInfoFromJson(Map<String, dynamic> json) =>
     _SubscriptionInfo(
       upload: (json['upload'] as num?)?.toInt() ?? 0,
@@ -68,6 +84,11 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
       ) ??
       const {},
   sendDeviceHeaders: json['sendDeviceHeaders'] as bool? ?? true,
+  profileIdentity: json['profileIdentity'] == null
+      ? const ProfileIdentity()
+      : ProfileIdentity.fromJson(
+          json['profileIdentity'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
@@ -90,6 +111,7 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'overrides': instance.overrides,
   'providerHeaders': instance.providerHeaders,
   'sendDeviceHeaders': instance.sendDeviceHeaders,
+  'profileIdentity': instance.profileIdentity,
 };
 
 const _$ProfileTypeEnumMap = {

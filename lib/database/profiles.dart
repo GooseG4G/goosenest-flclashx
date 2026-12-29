@@ -93,18 +93,93 @@ class SubscriptionInfoConverter
   }
 }
 
-@DriftAccessor(tables: [Profiles])
+@DataClassName('RawProfileIdentity')
+class ProfileIdentities extends Table {
+  @override
+  String get tableName => 'profile_identities';
+
+  IntColumn get profileId =>
+      integer().references(Profiles, #id, onDelete: KeyAction.cascade)();
+
+  TextColumn get hwid => text().nullable()();
+  TextColumn get deviceOs => text().nullable()();
+  TextColumn get osVersion => text().nullable()();
+  TextColumn get deviceModel => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {profileId};
+}
+
+@DriftAccessor(tables: [Profiles, ProfileIdentities])
 class ProfilesDao extends DatabaseAccessor<Database> with _$ProfilesDaoMixin {
   ProfilesDao(super.attachedDatabase);
 
-  Selectable<Profile> query() {
-    return profiles.readable(
-      (row) => row.toProfile(),
-      orderBy: [
-        (t) => OrderingTerm(expression: t.order, nulls: NullsOrder.last),
-        (t) => OrderingTerm.asc(t.id),
-      ],
+  Selectable<Profile> query({int? id}) {
+    final identity = profileIdentities;
+    final query = profiles.selectOnly()
+      ..addColumns([...profiles.$columns, ...identity.$columns])
+      ..join([
+        leftOuterJoin(
+          identity,
+          identity.profileId.equalsExp(profiles.id),
+          useColumns: false,
+        ),
+      ])
+      ..orderBy([
+        OrderingTerm(expression: profiles.order, nulls: NullsOrder.last),
+        OrderingTerm.asc(profiles.id),
+      ]);
+    if (id != null) query.where(profiles.id.equals(id));
+    return _NonNullSelectable(
+      query.map((row) {
+        return profiles._readRow(
+          row.rawData.data,
+          (raw) => raw.toProfile(
+            profileIdentity: ProfileIdentity(
+              hwid: row.read(identity.hwid),
+              deviceOs: row.read(identity.deviceOs),
+              osVersion: row.read(identity.osVersion),
+              deviceModel: row.read(identity.deviceModel),
+            ),
+          ),
+        );
+      }),
     );
+  }
+
+  Future<void> save(Profile profile) =>
+      batch((b) => saveWithBatch(b, [profile]));
+
+  void saveWithBatch(Batch batch, Iterable<Profile> items) {
+    putAllWithBatch(batch, items.map((item) => item.toCompanion()));
+    _saveIdentities(batch, items);
+  }
+
+  void _saveIdentities(Batch batch, Iterable<Profile> items) {
+    final rows = <ProfileIdentitiesCompanion>[];
+    final cleared = <int>[];
+    for (final item in items) {
+      final identity = item.profileIdentity;
+      if (identity == const ProfileIdentity()) {
+        cleared.add(item.id);
+      } else {
+        rows.add(
+          ProfileIdentitiesCompanion.insert(
+            profileId: Value(item.id),
+            hwid: Value(identity.hwid),
+            deviceOs: Value(identity.deviceOs),
+            osVersion: Value(identity.osVersion),
+            deviceModel: Value(identity.deviceModel),
+          ),
+        );
+      }
+    }
+    profileIdentities.deleteInChunks(
+      batch,
+      cleared,
+      (t, ids) => t.profileId.isIn(ids),
+    );
+    batch.insertAllOnConflictUpdate(profileIdentities, rows);
   }
 
   /// The order [query] reads profiles back in.
@@ -142,9 +217,7 @@ class ProfilesDao extends DatabaseAccessor<Database> with _$ProfilesDaoMixin {
     return query.map((row) => row.read(profiles.id)!);
   }
 
-  Future<Profile?> get(int id) => profiles
-      .readable((row) => row.toProfile(), where: (t) => t.id.equals(id))
-      .getSingleOrNull();
+  Future<Profile?> get(int id) => query(id: id).getSingleOrNull();
 
   void setAllWithBatch(Batch batch, Iterable<Profile> profiles) {
     final List<ProfilesCompanion> items = [];
@@ -155,11 +228,14 @@ class ProfilesDao extends DatabaseAccessor<Database> with _$ProfilesDaoMixin {
     });
 
     this.profiles.setAll(batch, items, deleteFilter: (t) => t.id.isNotIn(ids));
+    _saveIdentities(batch, profiles);
   }
 }
 
 extension RawProfilExt on RawProfile {
-  Profile toProfile() {
+  Profile toProfile({
+    ProfileIdentity profileIdentity = const ProfileIdentity(),
+  }) {
     return Profile(
       id: id,
       type: type,
@@ -180,6 +256,7 @@ extension RawProfilExt on RawProfile {
       overrides: overrides ?? const ProfileOverrides(),
       providerHeaders: providerHeaders ?? const {},
       sendDeviceHeaders: sendDeviceHeaders,
+      profileIdentity: profileIdentity,
     );
   }
 }

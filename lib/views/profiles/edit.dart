@@ -16,6 +16,8 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'identity.dart';
+
 enum _ProfileField { label, url, autoUpdateInterval }
 
 class EditProfileView extends ConsumerStatefulWidget {
@@ -34,6 +36,7 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
   late final TextEditingController _autoUpdateDurationController;
   late bool _autoUpdate;
   late bool _sendDeviceHeaders;
+  late ProfileIdentity _profileIdentity;
   bool _attempted = false;
   bool _saving = false;
   final _fileInfoNotifier = ValueNotifier<FileInfo?>(null);
@@ -50,6 +53,7 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
     );
     _autoUpdate = widget.profile.autoUpdate;
     _sendDeviceHeaders = widget.profile.sendDeviceHeaders;
+    _profileIdentity = widget.profile.profileIdentity;
     _autoUpdateDurationController = TextEditingController(
       text: widget.profile.autoUpdateDuration.inMinutes.toString(),
     );
@@ -147,6 +151,7 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
       label: _labelController.text,
       autoUpdate: _autoUpdate,
       sendDeviceHeaders: _sendDeviceHeaders,
+      profileIdentity: _profileIdentity,
       autoUpdateDuration: interval != null && interval > 0
           ? Duration(minutes: interval)
           : current.autoUpdateDuration,
@@ -156,7 +161,9 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
     final hasUpdate =
         current.url != profile.url ||
         current.ageSecretKey != profile.ageSecretKey ||
-        current.sendDeviceHeaders != profile.sendDeviceHeaders;
+        current.sendDeviceHeaders != profile.sendDeviceHeaders ||
+        (profile.sendDeviceHeaders &&
+            current.profileIdentity != profile.profileIdentity);
     if (_fileData != null) {
       if (profile.type == ProfileType.url && _autoUpdate) {
         final res = await dialogs.showMessage(
@@ -200,6 +207,15 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
     setState(() {
       _autoUpdate = value;
     });
+  }
+
+  Future<void> _editIdentity() async {
+    final result = await BaseNavigator.push<ProfileIdentity>(
+      context,
+      ProfileIdentityView(identity: _profileIdentity),
+    );
+    if (!mounted || result == null) return;
+    setState(() => _profileIdentity = result);
   }
 
   void _setSendDeviceHeaders(bool value) {
@@ -374,6 +390,24 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
               trailing: Switch(
                 value: _sendDeviceHeaders,
                 onChanged: _setSendDeviceHeaders,
+              ),
+            ),
+            FormRow(
+              title: appLocalizations.profileIdentity,
+              onPressed: _editIdentity,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: TooltipLabel(
+                      _profileIdentity == const ProfileIdentity()
+                          ? appLocalizations.defaultText
+                          : appLocalizations.custom,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const GlyphIcon(AppGlyphs.chevronForward, size: 18),
+                ],
               ),
             ),
           ],

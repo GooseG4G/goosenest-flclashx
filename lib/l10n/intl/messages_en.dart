@@ -1368,6 +1368,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "The profile has been modified. Turn off auto update?",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("Identity"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage(
+      "Device model",
+    ),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage(
+      "Device OS",
+    ),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage(
+      "OS version",
+    ),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

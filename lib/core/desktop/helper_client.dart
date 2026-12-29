@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/desktop_channel.dart';
 import 'package:fl_clash/common/print.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:flutter/foundation.dart';
@@ -118,22 +117,18 @@ final class HelperClient {
       return 'http://$appHelperService';
     }
     final published = Platform.isWindows ? _readPublishedPort() : null;
-    return 'http://$localhost:${helperPortFor(published: published, pre: isPreDesktopApp)}';
+    return 'http://$localhost:${helperPortFor(published: published)}';
   }
 
-  /// A 0.4.2 Helper on [helperPort] stops its Core for any session.
   @visibleForTesting
-  static int helperPortFor({required int? published, required bool pre}) {
-    if (published != null) {
-      return published;
-    }
-    if (pre) {
+  static int helperPortFor({required int? published}) {
+    if (published == null) {
       throw const HelperException(
         code: 'helperUnavailable',
         message: 'The Helper has not published its port',
       );
     }
-    return helperPort;
+    return published;
   }
 
   static int? _readPublishedPort() {

@@ -22,14 +22,13 @@ void main() {
 
     expect(peer, contains('r"${helperPortKeyFor('{}')}"'));
     expect(peer, contains('const PORT_VALUE: &str = "$helperPortValue";'));
-    expect(helperPortKey, helperPortKeyFor('FlClashXHelperService'));
+    expect(helperPortKey, helperPortKeyFor('GooseNestFlClashXHelperService'));
   });
 
-  test('only the stable app falls back to the fixed Helper port', () {
-    expect(HelperClient.helperPortFor(published: 50123, pre: true), 50123);
-    expect(HelperClient.helperPortFor(published: null, pre: false), helperPort);
+  test('both channels require the published Helper port', () {
+    expect(HelperClient.helperPortFor(published: 50123), 50123);
     expect(
-      () => HelperClient.helperPortFor(published: null, pre: true),
+      () => HelperClient.helperPortFor(published: null),
       throwsA(
         isA<HelperException>().having(
           (error) => error.code,
@@ -48,9 +47,15 @@ void main() {
     for (final pre in [false, true]) {
       expect(identity, contains('"${helperServiceFor(pre: pre)}"'));
     }
-    expect(helperSocketPathFor(pre: false), '/run/flclashx/helper.sock');
-    expect(helperSocketPathFor(pre: true), '/run/flclashx-pre/helper.sock');
-    expect(identity, contains('"flclashx-pre"'));
+    expect(
+      helperSocketPathFor(pre: false),
+      '/run/goosenest-flclashx/helper.sock',
+    );
+    expect(
+      helperSocketPathFor(pre: true),
+      '/run/goosenest-flclashx-pre/helper.sock',
+    );
+    expect(identity, contains('"goosenest-flclashx-pre"'));
     for (final pre in [false, true]) {
       final unit = helperUnitPathFor(pre: pre);
       expect(unit, startsWith('/etc/systemd/system/'));
@@ -60,11 +65,19 @@ void main() {
       );
     }
     expect(
-      isPreExecutable(r'C:\Program Files\FlClashX Pre\FlClashXPre.exe'),
+      isPreExecutable(
+        r'C:\Program Files\GooseNest FlClashX Pre\GooseNestFlClashXPre.exe',
+      ),
       isTrue,
     );
-    expect(isPreExecutable('/opt/FlClashXPre/FlClashXPre'), isTrue);
-    expect(isPreExecutable('/opt/FlClashX/FlClashX'), isFalse);
+    expect(
+      isPreExecutable('/opt/GooseNestFlClashXPre/GooseNestFlClashXPre'),
+      isTrue,
+    );
+    expect(
+      isPreExecutable('/opt/GooseNestFlClashX/GooseNestFlClashX'),
+      isFalse,
+    );
   });
 
   test(
@@ -809,6 +822,7 @@ HelperClient _client(
 }) {
   final dio = Dio()..httpClientAdapter = adapter;
   return HelperClient(
+    baseUrl: 'http://localhost',
     dio: dio,
     expectedHelperPath: expectedHelperPath ?? () => r'C:\Helper.exe',
     readCoreSha256: readCoreSha256 ?? () async => _coreSha256,

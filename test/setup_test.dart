@@ -12,16 +12,16 @@ void main() {
 
       expect(
         config,
-        contains('PRODUCT_BUNDLE_IDENTIFIER = com.follow.clashx.pre'),
+        contains('PRODUCT_BUNDLE_IDENTIFIER = com.goosenest.flclashx.pre'),
       );
-      expect(config, contains('APP_DISPLAY_NAME = FlClashX Pre'));
-      expect(setup.macosBundleName('pre'), 'FlClashX Pre.app');
+      expect(config, contains('APP_DISPLAY_NAME = GooseNest FlClashX Pre'));
+      expect(setup.macosBundleName('pre'), 'GooseNest FlClashX Pre.app');
     });
 
     test('stable and dev builds of macOS keep the stable identity', () {
       for (final env in ['stable', 'dev']) {
         expect(setup.macosChannelConfig(env), isNull);
-        expect(setup.macosBundleName(env), 'FlClashX.app');
+        expect(setup.macosBundleName(env), 'GooseNest FlClashX.app');
       }
     });
 
@@ -61,7 +61,7 @@ void main() {
 
       expect(check, isNonNegative);
       expect(check, lessThan(sources));
-      expect(project, contains(r'expected=com.follow.clashx.pre'));
+      expect(project, contains(r'expected=com.goosenest.flclashx.pre'));
       expect(
         project,
         contains(r'[ \"$CONFIGURATION\" = \"Debug\" ] && exit 0'),
@@ -356,9 +356,9 @@ hooks:
         'windows/packaging/exe/inno_setup.iss',
       ).readAsStringSync();
       final config = {
-        'app_id': 'D915C0D1-2F5B-4676-97D5-6D55F3EF45A4',
-        'display_name': 'FlClashX',
-        'executable_name': 'FlClashX.exe',
+        'app_id': '3F4673D7-ACE7-4DB3-9A5E-84191922D0F5',
+        'display_name': 'GooseNest FlClashX',
+        'executable_name': 'GooseNestFlClashX.exe',
       };
 
       String render(setup.DesktopIdentity identity) => setup.renderInnoSetup(
@@ -375,26 +375,35 @@ hooks:
 
       test('installs under its own id, name, Helper and data', () {
         final pre = render(setup.preDesktop);
-        expect(pre, isNot(contains('D915C0D1-2F5B-4676-97D5-6D55F3EF45A4')));
-        expect(pre, contains(r'DefaultDirName={autopf}\FlClashX Pre'));
-        expect(pre, contains("HelperService = 'FlClashXPreHelperService';"));
+        expect(pre, isNot(contains('3F4673D7-ACE7-4DB3-9A5E-84191922D0F5')));
+        expect(
+          pre,
+          contains(r'DefaultDirName={autopf}\GooseNest FlClashX Pre'),
+        );
+        expect(
+          pre,
+          contains("HelperService = 'GooseNestFlClashXPreHelperService';"),
+        );
         expect(pre, contains('AdoptLegacy = False;'));
-        expect(pre, contains("KillProcess('FlClashXPre.exe');"));
-        expect(pre, contains(r'{userappdata}\com.follow\clashx.pre'));
+        expect(pre, contains("KillProcess('GooseNestFlClashXPre.exe');"));
+        expect(pre, contains(r'{userappdata}\com.goosenest\flclashx.pre'));
         expect(
           RegExp(r'\{\{([A-Z_]+)\}\}').allMatches(pre).map((m) => m[1]),
           everyElement('NAME'),
         );
       });
 
-      test('leaves the stable installer as it was', () {
+      test('does not adopt upstream installations', () {
         final stable = render(setup.stableDesktop);
-        expect(stable, contains('AppId=D915C0D1-2F5B-4676-97D5-6D55F3EF45A4'));
-        expect(stable, contains(r'DefaultDirName={autopf}\FlClashX'));
-        expect(stable, contains("HelperService = 'FlClashXHelperService';"));
-        expect(stable, contains('AdoptLegacy = True;'));
-        expect(stable, contains("KillProcess('FlClashX.exe');"));
-        expect(stable, contains(r"{userappdata}\com.follow\clashx')"));
+        expect(stable, contains('AppId=3F4673D7-ACE7-4DB3-9A5E-84191922D0F5'));
+        expect(stable, contains(r'DefaultDirName={autopf}\GooseNest FlClashX'));
+        expect(
+          stable,
+          contains("HelperService = 'GooseNestFlClashXHelperService';"),
+        );
+        expect(stable, contains('AdoptLegacy = False;'));
+        expect(stable, contains("KillProcess('GooseNestFlClashX.exe');"));
+        expect(stable, contains(r"{userappdata}\com.goosenest\flclashx')"));
       });
 
       test('stops only the Core started from its own install', () {
@@ -405,11 +414,11 @@ hooks:
 
       test('packages for Linux under its own names', () {
         final linuxConfig = {
-          'display_name': 'FlClashX',
-          'startup_wm_class': 'com.follow.clashx',
+          'display_name': 'GooseNest FlClashX',
+          'startup_wm_class': 'com.goosenest.flclashx',
           'maintainer': {'name': 'pluralplay', 'email': 'x@example.com'},
           'postuninstall_scripts': [
-            'rm -f /etc/systemd/system/flclashx-helper.service',
+            'rm -f /etc/systemd/system/goosenest-flclashx-helper.service',
           ],
         };
         final control = setup.debControlOf(
@@ -418,31 +427,36 @@ hooks:
           version: '0.5.1',
           arch: 'amd64',
         );
-        expect(control, contains('Package: flclashx-pre'));
-        expect(control, contains('Description: FlClashX Pre'));
+        expect(control, contains('Package: goosenest-flclashx-pre'));
+        expect(control, contains('Description: GooseNest FlClashX Pre'));
         final spec = setup.rpmSpecOf(
           linuxConfig,
           setup.preDesktop,
           version: '0.5.1',
         );
-        expect(spec, contains('Name: flclashx-pre'));
-        expect(spec, contains('/opt/FlClashXPre/*'));
+        expect(spec, contains('Name: goosenest-flclashx-pre'));
+        expect(spec, contains('/opt/GooseNestFlClashXPre/*'));
         expect(
           spec,
-          contains('/usr/share/applications/com.follow.clashx.pre.desktop'),
+          contains(
+            '/usr/share/applications/com.goosenest.flclashx.pre.desktop',
+          ),
         );
-        expect(spec, contains('apps/FlClashXPre.png'));
-        expect(spec, contains('flclashx-pre-helper.service'));
-        expect(spec, isNot(contains('/flclashx-helper.service')));
+        expect(spec, contains('apps/GooseNestFlClashXPre.png'));
+        expect(spec, contains('goosenest-flclashx-pre-helper.service'));
+        expect(spec, isNot(contains('/goosenest-flclashx-helper.service')));
         final entry = setup.desktopEntry(
           linuxConfig,
           exec: setup.linuxExecOf(setup.preDesktop),
           identity: setup.preDesktop,
         );
-        expect(entry, contains('Name=FlClashX Pre'));
-        expect(entry, contains('Exec=/opt/FlClashXPre/FlClashXPre %u'));
-        expect(entry, contains('Icon=FlClashXPre'));
-        expect(entry, contains('StartupWMClass=com.follow.clashx.pre'));
+        expect(entry, contains('Name=GooseNest FlClashX Pre'));
+        expect(
+          entry,
+          contains('Exec=/opt/GooseNestFlClashXPre/GooseNestFlClashXPre %u'),
+        );
+        expect(entry, contains('Icon=GooseNestFlClashXPre'));
+        expect(entry, contains('StartupWMClass=com.goosenest.flclashx.pre'));
         expect(
           setup.debControlOf(
             linuxConfig,
@@ -450,13 +464,16 @@ hooks:
             version: '0.5.1',
             arch: 'amd64',
           ),
-          contains('Package: flclashx\n'),
+          contains('Package: goosenest-flclashx\n'),
         );
         expect(
-          setup.desktopEntry(linuxConfig, exec: '/opt/FlClashX/FlClashX'),
+          setup.desktopEntry(
+            linuxConfig,
+            exec: '/opt/GooseNestFlClashX/GooseNestFlClashX',
+          ),
           allOf(
-            contains('Icon=FlClashX\n'),
-            contains('StartupWMClass=com.follow.clashx\n'),
+            contains('Icon=GooseNestFlClashX\n'),
+            contains('StartupWMClass=com.goosenest.flclashx\n'),
           ),
         );
       });
@@ -464,31 +481,39 @@ hooks:
       test('renames the app and Helper in the staged bundle only for pre', () {
         final dir = Directory.systemTemp.createTempSync('channel_bundle');
         addTearDown(() => dir.deleteSync(recursive: true));
-        for (final name in ['FlClashX.exe', 'FlClashXHelperService.exe']) {
+        for (final name in [
+          'GooseNestFlClashX.exe',
+          'GooseNestFlClashXHelperService.exe',
+        ]) {
           File('${dir.path}/$name').writeAsStringSync('x');
         }
         setup.renameForChannel(dir.path, setup.stableDesktop, ext: '.exe');
-        expect(File('${dir.path}/FlClashX.exe').existsSync(), isTrue);
+        expect(File('${dir.path}/GooseNestFlClashX.exe').existsSync(), isTrue);
         setup.renameForChannel(dir.path, setup.preDesktop, ext: '.exe');
-        expect(File('${dir.path}/FlClashXPre.exe').existsSync(), isTrue);
         expect(
-          File('${dir.path}/FlClashXPreHelperService.exe').existsSync(),
+          File('${dir.path}/GooseNestFlClashXPre.exe').existsSync(),
           isTrue,
         );
-        expect(File('${dir.path}/FlClashX.exe').existsSync(), isFalse);
+        expect(
+          File(
+            '${dir.path}/GooseNestFlClashXPreHelperService.exe',
+          ).existsSync(),
+          isTrue,
+        );
+        expect(File('${dir.path}/GooseNestFlClashX.exe').existsSync(), isFalse);
       });
 
       test('refuses a pre build the channel never reached', () {
         final dir = Directory.systemTemp.createTempSync('channel_marker');
         addTearDown(() => dir.deleteSync(recursive: true));
-        final binary = File('${dir.path}/FlClashX.exe')
-          ..writeAsBytesSync([0, ...setup.utf16le('clashx.pre'), 0]);
-        setup.requireChannelMarker(binary.path, setup.utf16le('clashx.pre'));
-        binary.writeAsBytesSync(setup.utf16le('clashx'));
+        final binary = File('${dir.path}/GooseNestFlClashX.exe')
+          ..writeAsBytesSync([0, ...setup.utf16le('flclashx.pre'), 0]);
+        setup.requireChannelMarker(binary.path, setup.utf16le('flclashx.pre'));
+        binary.writeAsBytesSync(setup.utf16le('flclashx'));
         expect(
           () => setup.requireChannelMarker(
             binary.path,
-            setup.utf16le('clashx.pre'),
+            setup.utf16le('flclashx.pre'),
           ),
           throwsA(isA<ProcessException>()),
         );
@@ -504,10 +529,10 @@ hooks:
       final stable = setup.debPostinstOf(setup.stableDesktop);
       expect(stable, startsWith('#!/bin/sh\nset -e\n'));
       expect(stable, contains('configure) ;; *) exit 0 ;;'));
-      expect(stable, contains('chown -R root:root /opt/FlClashX\n'));
+      expect(stable, contains('chown -R root:root /opt/GooseNestFlClashX\n'));
       expect(
         setup.debPostinstOf(setup.preDesktop),
-        contains('chown -R root:root /opt/FlClashXPre\n'),
+        contains('chown -R root:root /opt/GooseNestFlClashXPre\n'),
       );
     });
 

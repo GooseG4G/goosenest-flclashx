@@ -1120,6 +1120,370 @@ class ProfilesCompanion extends UpdateCompanion<RawProfile> {
   }
 }
 
+class $ProfileIdentitiesTable extends ProfileIdentities
+    with TableInfo<$ProfileIdentitiesTable, RawProfileIdentity> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProfileIdentitiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _hwidMeta = const VerificationMeta('hwid');
+  @override
+  late final GeneratedColumn<String> hwid = GeneratedColumn<String>(
+    'hwid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceOsMeta = const VerificationMeta(
+    'deviceOs',
+  );
+  @override
+  late final GeneratedColumn<String> deviceOs = GeneratedColumn<String>(
+    'device_os',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _osVersionMeta = const VerificationMeta(
+    'osVersion',
+  );
+  @override
+  late final GeneratedColumn<String> osVersion = GeneratedColumn<String>(
+    'os_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceModelMeta = const VerificationMeta(
+    'deviceModel',
+  );
+  @override
+  late final GeneratedColumn<String> deviceModel = GeneratedColumn<String>(
+    'device_model',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    hwid,
+    deviceOs,
+    osVersion,
+    deviceModel,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'profile_identities';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RawProfileIdentity> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    }
+    if (data.containsKey('hwid')) {
+      context.handle(
+        _hwidMeta,
+        hwid.isAcceptableOrUnknown(data['hwid']!, _hwidMeta),
+      );
+    }
+    if (data.containsKey('device_os')) {
+      context.handle(
+        _deviceOsMeta,
+        deviceOs.isAcceptableOrUnknown(data['device_os']!, _deviceOsMeta),
+      );
+    }
+    if (data.containsKey('os_version')) {
+      context.handle(
+        _osVersionMeta,
+        osVersion.isAcceptableOrUnknown(data['os_version']!, _osVersionMeta),
+      );
+    }
+    if (data.containsKey('device_model')) {
+      context.handle(
+        _deviceModelMeta,
+        deviceModel.isAcceptableOrUnknown(
+          data['device_model']!,
+          _deviceModelMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId};
+  @override
+  RawProfileIdentity map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RawProfileIdentity(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      hwid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hwid'],
+      ),
+      deviceOs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_os'],
+      ),
+      osVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}os_version'],
+      ),
+      deviceModel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_model'],
+      ),
+    );
+  }
+
+  @override
+  $ProfileIdentitiesTable createAlias(String alias) {
+    return $ProfileIdentitiesTable(attachedDatabase, alias);
+  }
+}
+
+class RawProfileIdentity extends DataClass
+    implements Insertable<RawProfileIdentity> {
+  final int profileId;
+  final String? hwid;
+  final String? deviceOs;
+  final String? osVersion;
+  final String? deviceModel;
+  const RawProfileIdentity({
+    required this.profileId,
+    this.hwid,
+    this.deviceOs,
+    this.osVersion,
+    this.deviceModel,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    if (!nullToAbsent || hwid != null) {
+      map['hwid'] = Variable<String>(hwid);
+    }
+    if (!nullToAbsent || deviceOs != null) {
+      map['device_os'] = Variable<String>(deviceOs);
+    }
+    if (!nullToAbsent || osVersion != null) {
+      map['os_version'] = Variable<String>(osVersion);
+    }
+    if (!nullToAbsent || deviceModel != null) {
+      map['device_model'] = Variable<String>(deviceModel);
+    }
+    return map;
+  }
+
+  ProfileIdentitiesCompanion toCompanion(bool nullToAbsent) {
+    return ProfileIdentitiesCompanion(
+      profileId: Value(profileId),
+      hwid: hwid == null && nullToAbsent ? const Value.absent() : Value(hwid),
+      deviceOs: deviceOs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deviceOs),
+      osVersion: osVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(osVersion),
+      deviceModel: deviceModel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deviceModel),
+    );
+  }
+
+  factory RawProfileIdentity.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RawProfileIdentity(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      hwid: serializer.fromJson<String?>(json['hwid']),
+      deviceOs: serializer.fromJson<String?>(json['deviceOs']),
+      osVersion: serializer.fromJson<String?>(json['osVersion']),
+      deviceModel: serializer.fromJson<String?>(json['deviceModel']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'hwid': serializer.toJson<String?>(hwid),
+      'deviceOs': serializer.toJson<String?>(deviceOs),
+      'osVersion': serializer.toJson<String?>(osVersion),
+      'deviceModel': serializer.toJson<String?>(deviceModel),
+    };
+  }
+
+  RawProfileIdentity copyWith({
+    int? profileId,
+    Value<String?> hwid = const Value.absent(),
+    Value<String?> deviceOs = const Value.absent(),
+    Value<String?> osVersion = const Value.absent(),
+    Value<String?> deviceModel = const Value.absent(),
+  }) => RawProfileIdentity(
+    profileId: profileId ?? this.profileId,
+    hwid: hwid.present ? hwid.value : this.hwid,
+    deviceOs: deviceOs.present ? deviceOs.value : this.deviceOs,
+    osVersion: osVersion.present ? osVersion.value : this.osVersion,
+    deviceModel: deviceModel.present ? deviceModel.value : this.deviceModel,
+  );
+  RawProfileIdentity copyWithCompanion(ProfileIdentitiesCompanion data) {
+    return RawProfileIdentity(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      hwid: data.hwid.present ? data.hwid.value : this.hwid,
+      deviceOs: data.deviceOs.present ? data.deviceOs.value : this.deviceOs,
+      osVersion: data.osVersion.present ? data.osVersion.value : this.osVersion,
+      deviceModel: data.deviceModel.present
+          ? data.deviceModel.value
+          : this.deviceModel,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RawProfileIdentity(')
+          ..write('profileId: $profileId, ')
+          ..write('hwid: $hwid, ')
+          ..write('deviceOs: $deviceOs, ')
+          ..write('osVersion: $osVersion, ')
+          ..write('deviceModel: $deviceModel')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(profileId, hwid, deviceOs, osVersion, deviceModel);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RawProfileIdentity &&
+          other.profileId == this.profileId &&
+          other.hwid == this.hwid &&
+          other.deviceOs == this.deviceOs &&
+          other.osVersion == this.osVersion &&
+          other.deviceModel == this.deviceModel);
+}
+
+class ProfileIdentitiesCompanion extends UpdateCompanion<RawProfileIdentity> {
+  final Value<int> profileId;
+  final Value<String?> hwid;
+  final Value<String?> deviceOs;
+  final Value<String?> osVersion;
+  final Value<String?> deviceModel;
+  const ProfileIdentitiesCompanion({
+    this.profileId = const Value.absent(),
+    this.hwid = const Value.absent(),
+    this.deviceOs = const Value.absent(),
+    this.osVersion = const Value.absent(),
+    this.deviceModel = const Value.absent(),
+  });
+  ProfileIdentitiesCompanion.insert({
+    this.profileId = const Value.absent(),
+    this.hwid = const Value.absent(),
+    this.deviceOs = const Value.absent(),
+    this.osVersion = const Value.absent(),
+    this.deviceModel = const Value.absent(),
+  });
+  static Insertable<RawProfileIdentity> custom({
+    Expression<int>? profileId,
+    Expression<String>? hwid,
+    Expression<String>? deviceOs,
+    Expression<String>? osVersion,
+    Expression<String>? deviceModel,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (hwid != null) 'hwid': hwid,
+      if (deviceOs != null) 'device_os': deviceOs,
+      if (osVersion != null) 'os_version': osVersion,
+      if (deviceModel != null) 'device_model': deviceModel,
+    });
+  }
+
+  ProfileIdentitiesCompanion copyWith({
+    Value<int>? profileId,
+    Value<String?>? hwid,
+    Value<String?>? deviceOs,
+    Value<String?>? osVersion,
+    Value<String?>? deviceModel,
+  }) {
+    return ProfileIdentitiesCompanion(
+      profileId: profileId ?? this.profileId,
+      hwid: hwid ?? this.hwid,
+      deviceOs: deviceOs ?? this.deviceOs,
+      osVersion: osVersion ?? this.osVersion,
+      deviceModel: deviceModel ?? this.deviceModel,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (hwid.present) {
+      map['hwid'] = Variable<String>(hwid.value);
+    }
+    if (deviceOs.present) {
+      map['device_os'] = Variable<String>(deviceOs.value);
+    }
+    if (osVersion.present) {
+      map['os_version'] = Variable<String>(osVersion.value);
+    }
+    if (deviceModel.present) {
+      map['device_model'] = Variable<String>(deviceModel.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfileIdentitiesCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('hwid: $hwid, ')
+          ..write('deviceOs: $deviceOs, ')
+          ..write('osVersion: $osVersion, ')
+          ..write('deviceModel: $deviceModel')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ScriptsTable extends Scripts with TableInfo<$ScriptsTable, RawScript> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -4719,6 +5083,8 @@ abstract class _$Database extends GeneratedDatabase {
   _$Database(QueryExecutor e) : super(e);
   $DatabaseManager get managers => $DatabaseManager(this);
   late final $ProfilesTable profiles = $ProfilesTable(this);
+  late final $ProfileIdentitiesTable profileIdentities =
+      $ProfileIdentitiesTable(this);
   late final $ScriptsTable scripts = $ScriptsTable(this);
   late final $RulesTable rules = $RulesTable(this);
   late final $DisabledRulesTable disabledRules = $DisabledRulesTable(this);
@@ -4767,6 +5133,7 @@ abstract class _$Database extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     profiles,
+    profileIdentities,
     scripts,
     rules,
     disabledRules,
@@ -4784,6 +5151,13 @@ abstract class _$Database extends GeneratedDatabase {
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('profile_identities', kind: UpdateKind.delete)],
+    ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'profiles',
@@ -4877,6 +5251,26 @@ typedef $$ProfilesTableUpdateCompanionBuilder =
 final class $$ProfilesTableReferences
     extends BaseReferences<_$Database, $ProfilesTable, RawProfile> {
   $$ProfilesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$ProfileIdentitiesTable, List<RawProfileIdentity>>
+  _profileIdentitiesRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
+    db.profileIdentities,
+    aliasName: 'profiles__id__profile_identities__profile_id',
+  );
+
+  $$ProfileIdentitiesTableProcessedTableManager get profileIdentitiesRefs {
+    final manager = $$ProfileIdentitiesTableTableManager(
+      $_db,
+      $_db.profileIdentities,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _profileIdentitiesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 
   static MultiTypedResultKey<$RulesTable, List<RawRule>> _rulesRefsTable(
     _$Database db,
@@ -5070,6 +5464,31 @@ class $$ProfilesTableFilterComposer
     column: $table.sendDeviceHeaders,
     builder: (column) => ColumnFilters(column),
   );
+
+  Expression<bool> profileIdentitiesRefs(
+    Expression<bool> Function($$ProfileIdentitiesTableFilterComposer f) f,
+  ) {
+    final $$ProfileIdentitiesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.profileIdentities,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfileIdentitiesTableFilterComposer(
+            $db: $db,
+            $table: $db.profileIdentities,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 
   Expression<bool> rulesRefs(
     Expression<bool> Function($$RulesTableFilterComposer f) f,
@@ -5369,6 +5788,32 @@ class $$ProfilesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  Expression<T> profileIdentitiesRefs<T extends Object>(
+    Expression<T> Function($$ProfileIdentitiesTableAnnotationComposer a) f,
+  ) {
+    final $$ProfileIdentitiesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.profileIdentities,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ProfileIdentitiesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.profileIdentities,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
   Expression<T> rulesRefs<T extends Object>(
     Expression<T> Function($$RulesTableAnnotationComposer a) f,
   ) {
@@ -5484,6 +5929,7 @@ class $$ProfilesTableTableManager
           (RawProfile, $$ProfilesTableReferences),
           RawProfile,
           PrefetchHooks Function({
+            bool profileIdentitiesRefs,
             bool rulesRefs,
             bool disabledRulesRefs,
             bool proxyGroupsRefs,
@@ -5599,6 +6045,7 @@ class $$ProfilesTableTableManager
               .toList(),
           prefetchHooksCallback:
               ({
+                profileIdentitiesRefs = false,
                 rulesRefs = false,
                 disabledRulesRefs = false,
                 proxyGroupsRefs = false,
@@ -5607,6 +6054,7 @@ class $$ProfilesTableTableManager
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (profileIdentitiesRefs) db.profileIdentities,
                     if (rulesRefs) db.rules,
                     if (disabledRulesRefs) db.disabledRules,
                     if (proxyGroupsRefs) db.proxyGroups,
@@ -5615,6 +6063,27 @@ class $$ProfilesTableTableManager
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (profileIdentitiesRefs)
+                        await $_getPrefetchedData<
+                          RawProfile,
+                          $ProfilesTable,
+                          RawProfileIdentity
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._profileIdentitiesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).profileIdentitiesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.profileId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (rulesRefs)
                         await $_getPrefetchedData<
                           RawProfile,
@@ -5720,11 +6189,343 @@ typedef $$ProfilesTableProcessedTableManager =
       (RawProfile, $$ProfilesTableReferences),
       RawProfile,
       PrefetchHooks Function({
+        bool profileIdentitiesRefs,
         bool rulesRefs,
         bool disabledRulesRefs,
         bool proxyGroupsRefs,
         bool proxyDialersRefs,
       })
+    >;
+typedef $$ProfileIdentitiesTableCreateCompanionBuilder =
+    ProfileIdentitiesCompanion Function({
+      Value<int> profileId,
+      Value<String?> hwid,
+      Value<String?> deviceOs,
+      Value<String?> osVersion,
+      Value<String?> deviceModel,
+    });
+typedef $$ProfileIdentitiesTableUpdateCompanionBuilder =
+    ProfileIdentitiesCompanion Function({
+      Value<int> profileId,
+      Value<String?> hwid,
+      Value<String?> deviceOs,
+      Value<String?> osVersion,
+      Value<String?> deviceModel,
+    });
+
+final class $$ProfileIdentitiesTableReferences
+    extends
+        BaseReferences<
+          _$Database,
+          $ProfileIdentitiesTable,
+          RawProfileIdentity
+        > {
+  $$ProfileIdentitiesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProfilesTable _profileIdTable(_$Database db) =>
+      db.profiles.createAlias('profile_identities__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<int>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProfileIdentitiesTableFilterComposer
+    extends Composer<_$Database, $ProfileIdentitiesTable> {
+  $$ProfileIdentitiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get hwid => $composableBuilder(
+    column: $table.hwid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceOs => $composableBuilder(
+    column: $table.deviceOs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get osVersion => $composableBuilder(
+    column: $table.osVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileIdentitiesTableOrderingComposer
+    extends Composer<_$Database, $ProfileIdentitiesTable> {
+  $$ProfileIdentitiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get hwid => $composableBuilder(
+    column: $table.hwid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceOs => $composableBuilder(
+    column: $table.deviceOs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get osVersion => $composableBuilder(
+    column: $table.osVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileIdentitiesTableAnnotationComposer
+    extends Composer<_$Database, $ProfileIdentitiesTable> {
+  $$ProfileIdentitiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get hwid =>
+      $composableBuilder(column: $table.hwid, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceOs =>
+      $composableBuilder(column: $table.deviceOs, builder: (column) => column);
+
+  GeneratedColumn<String> get osVersion =>
+      $composableBuilder(column: $table.osVersion, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceModel => $composableBuilder(
+    column: $table.deviceModel,
+    builder: (column) => column,
+  );
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProfileIdentitiesTableTableManager
+    extends
+        RootTableManager<
+          _$Database,
+          $ProfileIdentitiesTable,
+          RawProfileIdentity,
+          $$ProfileIdentitiesTableFilterComposer,
+          $$ProfileIdentitiesTableOrderingComposer,
+          $$ProfileIdentitiesTableAnnotationComposer,
+          $$ProfileIdentitiesTableCreateCompanionBuilder,
+          $$ProfileIdentitiesTableUpdateCompanionBuilder,
+          (RawProfileIdentity, $$ProfileIdentitiesTableReferences),
+          RawProfileIdentity,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$ProfileIdentitiesTableTableManager(
+    _$Database db,
+    $ProfileIdentitiesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProfileIdentitiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProfileIdentitiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProfileIdentitiesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> profileId = const Value.absent(),
+                Value<String?> hwid = const Value.absent(),
+                Value<String?> deviceOs = const Value.absent(),
+                Value<String?> osVersion = const Value.absent(),
+                Value<String?> deviceModel = const Value.absent(),
+              }) => ProfileIdentitiesCompanion(
+                profileId: profileId,
+                hwid: hwid,
+                deviceOs: deviceOs,
+                osVersion: osVersion,
+                deviceModel: deviceModel,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> profileId = const Value.absent(),
+                Value<String?> hwid = const Value.absent(),
+                Value<String?> deviceOs = const Value.absent(),
+                Value<String?> osVersion = const Value.absent(),
+                Value<String?> deviceModel = const Value.absent(),
+              }) => ProfileIdentitiesCompanion.insert(
+                profileId: profileId,
+                hwid: hwid,
+                deviceOs: deviceOs,
+                osVersion: osVersion,
+                deviceModel: deviceModel,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProfileIdentitiesTable, RawProfileIdentity>(
+                    table,
+                  ),
+                  $$ProfileIdentitiesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.profileId,
+                                referencedTable:
+                                    $$ProfileIdentitiesTableReferences
+                                        ._profileIdTable(db),
+                                referencedColumn:
+                                    $$ProfileIdentitiesTableReferences
+                                        ._profileIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ProfileIdentitiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Database,
+      $ProfileIdentitiesTable,
+      RawProfileIdentity,
+      $$ProfileIdentitiesTableFilterComposer,
+      $$ProfileIdentitiesTableOrderingComposer,
+      $$ProfileIdentitiesTableAnnotationComposer,
+      $$ProfileIdentitiesTableCreateCompanionBuilder,
+      $$ProfileIdentitiesTableUpdateCompanionBuilder,
+      (RawProfileIdentity, $$ProfileIdentitiesTableReferences),
+      RawProfileIdentity,
+      PrefetchHooks Function({bool profileId})
     >;
 typedef $$ScriptsTableCreateCompanionBuilder =
     ScriptsCompanion Function({
@@ -8608,6 +9409,8 @@ class $DatabaseManager {
   $DatabaseManager(this._db);
   $$ProfilesTableTableManager get profiles =>
       $$ProfilesTableTableManager(_db, _db.profiles);
+  $$ProfileIdentitiesTableTableManager get profileIdentities =>
+      $$ProfileIdentitiesTableTableManager(_db, _db.profileIdentities);
   $$ScriptsTableTableManager get scripts =>
       $$ScriptsTableTableManager(_db, _db.scripts);
   $$RulesTableTableManager get rules =>
@@ -8632,6 +9435,8 @@ class $DatabaseManager {
 
 mixin _$ProfilesDaoMixin on DatabaseAccessor<Database> {
   $ProfilesTable get profiles => attachedDatabase.profiles;
+  $ProfileIdentitiesTable get profileIdentities =>
+      attachedDatabase.profileIdentities;
   ProfilesDaoManager get managers => ProfilesDaoManager(this);
 }
 
@@ -8640,6 +9445,11 @@ class ProfilesDaoManager {
   ProfilesDaoManager(this._db);
   $$ProfilesTableTableManager get profiles =>
       $$ProfilesTableTableManager(_db.attachedDatabase, _db.profiles);
+  $$ProfileIdentitiesTableTableManager get profileIdentities =>
+      $$ProfileIdentitiesTableTableManager(
+        _db.attachedDatabase,
+        _db.profileIdentities,
+      );
 }
 
 mixin _$ScriptsDaoMixin on DatabaseAccessor<Database> {

@@ -123,23 +123,23 @@ Future<StableSource?> _macosSource() async {
   }
   final home = await appPath.homeDirPath;
   final domain = basename(home);
-  if (domain != '$packageName.pre') {
+  if (domain != '$desktopBundleId.pre') {
     return null;
   }
-  final stableHome = join(dirname(home), packageName);
+  final stableHome = join(dirname(home), desktopBundleId);
   return (
     stableHome: stableHome,
     home: home,
     hasOwnPreferences: () async =>
         await _defaults(['read', domain, 'flutter.$configKey']) == 0,
-    copyPreferences: () => _copyDefaults(from: packageName, to: domain),
+    copyPreferences: () => _copyDefaults(from: desktopBundleId, to: domain),
     dropPreferences: () => _dropDefaults(domain),
     lock: () => lockStableHome(stableHome),
   );
 }
 
 Future<StableSource?> _desktopSource() async {
-  if (!isPreDesktopApp) {
+  if (Platform.isMacOS || !isPreDesktopApp) {
     return null;
   }
   final home = await appPath.homeDirPath;

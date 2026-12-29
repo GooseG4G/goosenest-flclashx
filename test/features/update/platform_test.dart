@@ -7,6 +7,7 @@ import 'package:fl_clash/features/update/platform.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 Matcher _fails(UpdateErrorKind kind) =>
     throwsA(isA<UpdateException>().having((e) => e.kind, 'kind', kind));
@@ -83,15 +84,21 @@ void main() {
 
     test('asks dpkg, then rpm, who owns /opt', () async {
       expect(
-        await detect('/opt/FlClashX/FlClashX', owning: {'dpkg-query'}),
+        await detect(
+          '/opt/GooseNestFlClashX/GooseNestFlClashX',
+          owning: {'dpkg-query'},
+        ),
         UpdateInstallKind.deb,
       );
       expect(
-        await detect('/opt/FlClashXPre/FlClashXPre', owning: {'rpm'}),
+        await detect(
+          '/opt/GooseNestFlClashXPre/GooseNestFlClashXPre',
+          owning: {'rpm'},
+        ),
         UpdateInstallKind.rpm,
       );
       expect(
-        await detect('/opt/FlClashX/FlClashX'),
+        await detect('/opt/GooseNestFlClashX/GooseNestFlClashX'),
         UpdateInstallKind.unsupported,
       );
     });
@@ -102,7 +109,10 @@ void main() {
         UpdateInstallKind.unsupported,
       );
       expect(
-        await detect('/opt/FlClashXOther/FlClashX', owning: {'dpkg-query'}),
+        await detect(
+          '/opt/GooseNestFlClashXOther/FlClashX',
+          owning: {'dpkg-query'},
+        ),
         UpdateInstallKind.unsupported,
       );
     });
@@ -231,8 +241,10 @@ void main() {
         );
         expect(Directory(bundle).existsSync(), isTrue);
         expect(
-          Directory('${root.path}/Applications').listSync().map((e) => e.path),
-          [bundle],
+          Directory(
+            '${root.path}/Applications',
+          ).listSync().map((e) => p.normalize(e.path)),
+          [p.normalize(bundle)],
         );
       },
     );

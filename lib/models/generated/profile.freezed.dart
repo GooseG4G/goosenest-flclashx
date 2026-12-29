@@ -14,6 +14,285 @@ part of '../profile.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
+mixin _$ProfileIdentity {
+
+ String? get hwid; String? get deviceOs; String? get osVersion; String? get deviceModel;
+/// Create a copy of ProfileIdentity
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProfileIdentityCopyWith<ProfileIdentity> get copyWith => _$ProfileIdentityCopyWithImpl<ProfileIdentity>(this as ProfileIdentity, _$identity);
+
+  /// Serializes this ProfileIdentity to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProfileIdentity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileIdentity&&(identical(other.hwid, _this.hwid) || other.hwid == _this.hwid)&&(identical(other.deviceOs, _this.deviceOs) || other.deviceOs == _this.deviceOs)&&(identical(other.osVersion, _this.osVersion) || other.osVersion == _this.osVersion)&&(identical(other.deviceModel, _this.deviceModel) || other.deviceModel == _this.deviceModel));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProfileIdentity;
+  return Object.hash(runtimeType,_this.hwid,_this.deviceOs,_this.osVersion,_this.deviceModel);
+}
+
+@override
+String toString() {
+  final _this = this as ProfileIdentity;
+  return 'ProfileIdentity(hwid: ${_this.hwid}, deviceOs: ${_this.deviceOs}, osVersion: ${_this.osVersion}, deviceModel: ${_this.deviceModel})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProfileIdentityCopyWith<$Res>  {
+  factory $ProfileIdentityCopyWith(ProfileIdentity value, $Res Function(ProfileIdentity) _then) = _$ProfileIdentityCopyWithImpl;
+@useResult
+$Res call({
+ String? hwid, String? deviceOs, String? osVersion, String? deviceModel
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProfileIdentityCopyWithImpl<$Res>
+    implements $ProfileIdentityCopyWith<$Res> {
+  _$ProfileIdentityCopyWithImpl(this._self, this._then);
+
+  final ProfileIdentity _self;
+  final $Res Function(ProfileIdentity) _then;
+
+/// Create a copy of ProfileIdentity
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? hwid = freezed,Object? deviceOs = freezed,Object? osVersion = freezed,Object? deviceModel = freezed,}) {
+  return _then(ProfileIdentity(
+hwid: freezed == hwid ? _self.hwid : hwid // ignore: cast_nullable_to_non_nullable
+as String?,deviceOs: freezed == deviceOs ? _self.deviceOs : deviceOs // ignore: cast_nullable_to_non_nullable
+as String?,osVersion: freezed == osVersion ? _self.osVersion : osVersion // ignore: cast_nullable_to_non_nullable
+as String?,deviceModel: freezed == deviceModel ? _self.deviceModel : deviceModel // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProfileIdentity].
+extension ProfileIdentityPatterns on ProfileIdentity {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProfileIdentity value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProfileIdentity() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProfileIdentity value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProfileIdentity():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProfileIdentity value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProfileIdentity() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? hwid,  String? deviceOs,  String? osVersion,  String? deviceModel)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProfileIdentity() when $default != null:
+return $default(_that.hwid,_that.deviceOs,_that.osVersion,_that.deviceModel);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? hwid,  String? deviceOs,  String? osVersion,  String? deviceModel)  $default,) {final _that = this;
+switch (_that) {
+case _ProfileIdentity():
+return $default(_that.hwid,_that.deviceOs,_that.osVersion,_that.deviceModel);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? hwid,  String? deviceOs,  String? osVersion,  String? deviceModel)?  $default,) {final _that = this;
+switch (_that) {
+case _ProfileIdentity() when $default != null:
+return $default(_that.hwid,_that.deviceOs,_that.osVersion,_that.deviceModel);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProfileIdentity extends ProfileIdentity {
+  const _ProfileIdentity({this.hwid, this.deviceOs, this.osVersion, this.deviceModel}): super._();
+  factory _ProfileIdentity.fromJson(Map<String, dynamic> json) => _$ProfileIdentityFromJson(json);
+
+@override final  String? hwid;
+@override final  String? deviceOs;
+@override final  String? osVersion;
+@override final  String? deviceModel;
+
+/// Create a copy of ProfileIdentity
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProfileIdentityCopyWith<_ProfileIdentity> get copyWith => __$ProfileIdentityCopyWithImpl<_ProfileIdentity>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProfileIdentityToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileIdentity&&(identical(other.hwid, hwid) || other.hwid == hwid)&&(identical(other.deviceOs, deviceOs) || other.deviceOs == deviceOs)&&(identical(other.osVersion, osVersion) || other.osVersion == osVersion)&&(identical(other.deviceModel, deviceModel) || other.deviceModel == deviceModel));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,hwid,deviceOs,osVersion,deviceModel);
+}
+
+@override
+String toString() {
+    return 'ProfileIdentity(hwid: $hwid, deviceOs: $deviceOs, osVersion: $osVersion, deviceModel: $deviceModel)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProfileIdentityCopyWith<$Res> implements $ProfileIdentityCopyWith<$Res> {
+  factory _$ProfileIdentityCopyWith(_ProfileIdentity value, $Res Function(_ProfileIdentity) _then) = __$ProfileIdentityCopyWithImpl;
+@override @useResult
+$Res call({
+ String? hwid, String? deviceOs, String? osVersion, String? deviceModel
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProfileIdentityCopyWithImpl<$Res>
+    implements _$ProfileIdentityCopyWith<$Res> {
+  __$ProfileIdentityCopyWithImpl(this._self, this._then);
+
+  final _ProfileIdentity _self;
+  final $Res Function(_ProfileIdentity) _then;
+
+/// Create a copy of ProfileIdentity
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? hwid = freezed,Object? deviceOs = freezed,Object? osVersion = freezed,Object? deviceModel = freezed,}) {
+  return _then(_ProfileIdentity(
+hwid: freezed == hwid ? _self.hwid : hwid // ignore: cast_nullable_to_non_nullable
+as String?,deviceOs: freezed == deviceOs ? _self.deviceOs : deviceOs // ignore: cast_nullable_to_non_nullable
+as String?,osVersion: freezed == osVersion ? _self.osVersion : osVersion // ignore: cast_nullable_to_non_nullable
+as String?,deviceModel: freezed == deviceModel ? _self.deviceModel : deviceModel // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$SubscriptionInfo {
 
  int get upload; int get download; int get total;@JsonKey(fromJson: _validExpire) int get expire;
@@ -297,7 +576,7 @@ mixin _$Profile {
 
  int get id; ProfileType get type; String get label; String? get currentGroupName; String get url; String get ageSecretKey; DateTime? get lastUpdateDate; Duration get autoUpdateDuration; SubscriptionInfo? get subscriptionInfo; bool get autoUpdate; Map<String, String> get selectedMap; Set<String> get unfoldSet; ExtendType get extendType; int? get scriptId; String? get matchTarget; int? get order;@JsonKey(fromJson: ProfileOverrides.safeFromJson) ProfileOverrides get overrides;/// The subscription's response headers, lower-cased, see [providerHeaderNames].
  Map<String, String> get providerHeaders;/// Whether downloads carry the device id headers a panel binds by.
- bool get sendDeviceHeaders;
+ bool get sendDeviceHeaders; ProfileIdentity get profileIdentity;
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -311,20 +590,20 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Profile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.currentGroupName, _this.currentGroupName) || other.currentGroupName == _this.currentGroupName)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.ageSecretKey, _this.ageSecretKey) || other.ageSecretKey == _this.ageSecretKey)&&(identical(other.lastUpdateDate, _this.lastUpdateDate) || other.lastUpdateDate == _this.lastUpdateDate)&&(identical(other.autoUpdateDuration, _this.autoUpdateDuration) || other.autoUpdateDuration == _this.autoUpdateDuration)&&(identical(other.subscriptionInfo, _this.subscriptionInfo) || other.subscriptionInfo == _this.subscriptionInfo)&&(identical(other.autoUpdate, _this.autoUpdate) || other.autoUpdate == _this.autoUpdate)&&const DeepCollectionEquality().equals(other.selectedMap, _this.selectedMap)&&const DeepCollectionEquality().equals(other.unfoldSet, _this.unfoldSet)&&(identical(other.extendType, _this.extendType) || other.extendType == _this.extendType)&&(identical(other.scriptId, _this.scriptId) || other.scriptId == _this.scriptId)&&(identical(other.matchTarget, _this.matchTarget) || other.matchTarget == _this.matchTarget)&&(identical(other.order, _this.order) || other.order == _this.order)&&(identical(other.overrides, _this.overrides) || other.overrides == _this.overrides)&&const DeepCollectionEquality().equals(other.providerHeaders, _this.providerHeaders)&&(identical(other.sendDeviceHeaders, _this.sendDeviceHeaders) || other.sendDeviceHeaders == _this.sendDeviceHeaders));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.currentGroupName, _this.currentGroupName) || other.currentGroupName == _this.currentGroupName)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.ageSecretKey, _this.ageSecretKey) || other.ageSecretKey == _this.ageSecretKey)&&(identical(other.lastUpdateDate, _this.lastUpdateDate) || other.lastUpdateDate == _this.lastUpdateDate)&&(identical(other.autoUpdateDuration, _this.autoUpdateDuration) || other.autoUpdateDuration == _this.autoUpdateDuration)&&(identical(other.subscriptionInfo, _this.subscriptionInfo) || other.subscriptionInfo == _this.subscriptionInfo)&&(identical(other.autoUpdate, _this.autoUpdate) || other.autoUpdate == _this.autoUpdate)&&const DeepCollectionEquality().equals(other.selectedMap, _this.selectedMap)&&const DeepCollectionEquality().equals(other.unfoldSet, _this.unfoldSet)&&(identical(other.extendType, _this.extendType) || other.extendType == _this.extendType)&&(identical(other.scriptId, _this.scriptId) || other.scriptId == _this.scriptId)&&(identical(other.matchTarget, _this.matchTarget) || other.matchTarget == _this.matchTarget)&&(identical(other.order, _this.order) || other.order == _this.order)&&(identical(other.overrides, _this.overrides) || other.overrides == _this.overrides)&&const DeepCollectionEquality().equals(other.providerHeaders, _this.providerHeaders)&&(identical(other.sendDeviceHeaders, _this.sendDeviceHeaders) || other.sendDeviceHeaders == _this.sendDeviceHeaders)&&(identical(other.profileIdentity, _this.profileIdentity) || other.profileIdentity == _this.profileIdentity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Profile;
-  return Object.hashAll([runtimeType,_this.id,_this.type,_this.label,_this.currentGroupName,_this.url,_this.ageSecretKey,_this.lastUpdateDate,_this.autoUpdateDuration,_this.subscriptionInfo,_this.autoUpdate,const DeepCollectionEquality().hash(_this.selectedMap),const DeepCollectionEquality().hash(_this.unfoldSet),_this.extendType,_this.scriptId,_this.matchTarget,_this.order,_this.overrides,const DeepCollectionEquality().hash(_this.providerHeaders),_this.sendDeviceHeaders]);
+  return Object.hashAll([runtimeType,_this.id,_this.type,_this.label,_this.currentGroupName,_this.url,_this.ageSecretKey,_this.lastUpdateDate,_this.autoUpdateDuration,_this.subscriptionInfo,_this.autoUpdate,const DeepCollectionEquality().hash(_this.selectedMap),const DeepCollectionEquality().hash(_this.unfoldSet),_this.extendType,_this.scriptId,_this.matchTarget,_this.order,_this.overrides,const DeepCollectionEquality().hash(_this.providerHeaders),_this.sendDeviceHeaders,_this.profileIdentity]);
 }
 
 @override
 String toString() {
   final _this = this as Profile;
-  return 'Profile(id: ${_this.id}, type: ${_this.type}, label: ${_this.label}, currentGroupName: ${_this.currentGroupName}, url: ${_this.url}, ageSecretKey: ${_this.ageSecretKey}, lastUpdateDate: ${_this.lastUpdateDate}, autoUpdateDuration: ${_this.autoUpdateDuration}, subscriptionInfo: ${_this.subscriptionInfo}, autoUpdate: ${_this.autoUpdate}, selectedMap: ${_this.selectedMap}, unfoldSet: ${_this.unfoldSet}, extendType: ${_this.extendType}, scriptId: ${_this.scriptId}, matchTarget: ${_this.matchTarget}, order: ${_this.order}, overrides: ${_this.overrides}, providerHeaders: ${_this.providerHeaders}, sendDeviceHeaders: ${_this.sendDeviceHeaders})';
+  return 'Profile(id: ${_this.id}, type: ${_this.type}, label: ${_this.label}, currentGroupName: ${_this.currentGroupName}, url: ${_this.url}, ageSecretKey: ${_this.ageSecretKey}, lastUpdateDate: ${_this.lastUpdateDate}, autoUpdateDuration: ${_this.autoUpdateDuration}, subscriptionInfo: ${_this.subscriptionInfo}, autoUpdate: ${_this.autoUpdate}, selectedMap: ${_this.selectedMap}, unfoldSet: ${_this.unfoldSet}, extendType: ${_this.extendType}, scriptId: ${_this.scriptId}, matchTarget: ${_this.matchTarget}, order: ${_this.order}, overrides: ${_this.overrides}, providerHeaders: ${_this.providerHeaders}, sendDeviceHeaders: ${_this.sendDeviceHeaders}, profileIdentity: ${_this.profileIdentity})';
 }
 
 
@@ -335,11 +614,11 @@ abstract mixin class $ProfileCopyWith<$Res>  {
   factory $ProfileCopyWith(Profile value, $Res Function(Profile) _then) = _$ProfileCopyWithImpl;
 @useResult
 $Res call({
- int id, ProfileType type, String label, String? currentGroupName, String url, String ageSecretKey, DateTime? lastUpdateDate, Duration autoUpdateDuration, SubscriptionInfo? subscriptionInfo, bool autoUpdate, Map<String, String> selectedMap, Set<String> unfoldSet, ExtendType extendType, int? scriptId, String? matchTarget, int? order,@JsonKey(fromJson: ProfileOverrides.safeFromJson) ProfileOverrides overrides, Map<String, String> providerHeaders, bool sendDeviceHeaders
+ int id, ProfileType type, String label, String? currentGroupName, String url, String ageSecretKey, DateTime? lastUpdateDate, Duration autoUpdateDuration, SubscriptionInfo? subscriptionInfo, bool autoUpdate, Map<String, String> selectedMap, Set<String> unfoldSet, ExtendType extendType, int? scriptId, String? matchTarget, int? order,@JsonKey(fromJson: ProfileOverrides.safeFromJson) ProfileOverrides overrides, Map<String, String> providerHeaders, bool sendDeviceHeaders, ProfileIdentity profileIdentity
 });
 
 
-$SubscriptionInfoCopyWith<$Res>? get subscriptionInfo;$ProfileOverridesCopyWith<$Res> get overrides;
+$SubscriptionInfoCopyWith<$Res>? get subscriptionInfo;$ProfileOverridesCopyWith<$Res> get overrides;$ProfileIdentityCopyWith<$Res> get profileIdentity;
 
 }
 /// @nodoc
@@ -352,7 +631,7 @@ class _$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? label = null,Object? currentGroupName = freezed,Object? url = null,Object? ageSecretKey = null,Object? lastUpdateDate = freezed,Object? autoUpdateDuration = null,Object? subscriptionInfo = freezed,Object? autoUpdate = null,Object? selectedMap = null,Object? unfoldSet = null,Object? extendType = null,Object? scriptId = freezed,Object? matchTarget = freezed,Object? order = freezed,Object? overrides = null,Object? providerHeaders = null,Object? sendDeviceHeaders = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? label = null,Object? currentGroupName = freezed,Object? url = null,Object? ageSecretKey = null,Object? lastUpdateDate = freezed,Object? autoUpdateDuration = null,Object? subscriptionInfo = freezed,Object? autoUpdate = null,Object? selectedMap = null,Object? unfoldSet = null,Object? extendType = null,Object? scriptId = freezed,Object? matchTarget = freezed,Object? order = freezed,Object? overrides = null,Object? providerHeaders = null,Object? sendDeviceHeaders = null,Object? profileIdentity = null,}) {
   return _then(Profile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -373,7 +652,8 @@ as String?,order: freezed == order ? _self.order : order // ignore: cast_nullabl
 as int?,overrides: null == overrides ? _self.overrides : overrides // ignore: cast_nullable_to_non_nullable
 as ProfileOverrides,providerHeaders: null == providerHeaders ? _self.providerHeaders : providerHeaders // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,sendDeviceHeaders: null == sendDeviceHeaders ? _self.sendDeviceHeaders : sendDeviceHeaders // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,profileIdentity: null == profileIdentity ? _self.profileIdentity : profileIdentity // ignore: cast_nullable_to_non_nullable
+as ProfileIdentity,
   ));
 }
 /// Create a copy of Profile
@@ -396,6 +676,15 @@ $ProfileOverridesCopyWith<$Res> get overrides {
   
   return $ProfileOverridesCopyWith<$Res>(_self.overrides, (value) {
     return _then(_self.copyWith(overrides: value));
+  });
+}/// Create a copy of Profile
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProfileIdentityCopyWith<$Res> get profileIdentity {
+  
+  return $ProfileIdentityCopyWith<$Res>(_self.profileIdentity, (value) {
+    return _then(_self.copyWith(profileIdentity: value));
   });
 }
 }
@@ -479,10 +768,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders,  ProfileIdentity profileIdentity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders);case _:
+return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders,_that.profileIdentity);case _:
   return orElse();
 
 }
@@ -500,10 +789,10 @@ return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders,  ProfileIdentity profileIdentity)  $default,) {final _that = this;
 switch (_that) {
 case _Profile():
-return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders);case _:
+return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders,_that.profileIdentity);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -520,10 +809,10 @@ return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  ProfileType type,  String label,  String? currentGroupName,  String url,  String ageSecretKey,  DateTime? lastUpdateDate,  Duration autoUpdateDuration,  SubscriptionInfo? subscriptionInfo,  bool autoUpdate,  Map<String, String> selectedMap,  Set<String> unfoldSet,  ExtendType extendType,  int? scriptId,  String? matchTarget,  int? order, @JsonKey(fromJson: ProfileOverrides.safeFromJson)  ProfileOverrides overrides,  Map<String, String> providerHeaders,  bool sendDeviceHeaders,  ProfileIdentity profileIdentity)?  $default,) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders);case _:
+return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url,_that.ageSecretKey,_that.lastUpdateDate,_that.autoUpdateDuration,_that.subscriptionInfo,_that.autoUpdate,_that.selectedMap,_that.unfoldSet,_that.extendType,_that.scriptId,_that.matchTarget,_that.order,_that.overrides,_that.providerHeaders,_that.sendDeviceHeaders,_that.profileIdentity);case _:
   return null;
 
 }
@@ -535,7 +824,7 @@ return $default(_that.id,_that.type,_that.label,_that.currentGroupName,_that.url
 @JsonSerializable()
 
 class _Profile implements Profile {
-  const _Profile({required this.id, this.type = ProfileType.file, this.label = '', this.currentGroupName, this.url = '', this.ageSecretKey = '', this.lastUpdateDate, required this.autoUpdateDuration, this.subscriptionInfo, this.autoUpdate = true,  Map<String, String> selectedMap = const {},  Set<String> unfoldSet = const {}, this.extendType = ExtendType.standard, this.scriptId, this.matchTarget, this.order, @JsonKey(fromJson: ProfileOverrides.safeFromJson) this.overrides = const ProfileOverrides(),  Map<String, String> providerHeaders = const {}, this.sendDeviceHeaders = true}): _selectedMap = selectedMap,_unfoldSet = unfoldSet,_providerHeaders = providerHeaders;
+  const _Profile({required this.id, this.type = ProfileType.file, this.label = '', this.currentGroupName, this.url = '', this.ageSecretKey = '', this.lastUpdateDate, required this.autoUpdateDuration, this.subscriptionInfo, this.autoUpdate = true,  Map<String, String> selectedMap = const {},  Set<String> unfoldSet = const {}, this.extendType = ExtendType.standard, this.scriptId, this.matchTarget, this.order, @JsonKey(fromJson: ProfileOverrides.safeFromJson) this.overrides = const ProfileOverrides(),  Map<String, String> providerHeaders = const {}, this.sendDeviceHeaders = true, this.profileIdentity = const ProfileIdentity()}): _selectedMap = selectedMap,_unfoldSet = unfoldSet,_providerHeaders = providerHeaders;
   factory _Profile.fromJson(Map<String, dynamic> json) => _$ProfileFromJson(json);
 
 @override final  int id;
@@ -578,6 +867,7 @@ class _Profile implements Profile {
 
 /// Whether downloads carry the device id headers a panel binds by.
 @override@JsonKey() final  bool sendDeviceHeaders;
+@override@JsonKey() final  ProfileIdentity profileIdentity;
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
@@ -592,18 +882,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.label, label) || other.label == label)&&(identical(other.currentGroupName, currentGroupName) || other.currentGroupName == currentGroupName)&&(identical(other.url, url) || other.url == url)&&(identical(other.ageSecretKey, ageSecretKey) || other.ageSecretKey == ageSecretKey)&&(identical(other.lastUpdateDate, lastUpdateDate) || other.lastUpdateDate == lastUpdateDate)&&(identical(other.autoUpdateDuration, autoUpdateDuration) || other.autoUpdateDuration == autoUpdateDuration)&&(identical(other.subscriptionInfo, subscriptionInfo) || other.subscriptionInfo == subscriptionInfo)&&(identical(other.autoUpdate, autoUpdate) || other.autoUpdate == autoUpdate)&&const DeepCollectionEquality().equals(other.selectedMap, _selectedMap)&&const DeepCollectionEquality().equals(other.unfoldSet, _unfoldSet)&&(identical(other.extendType, extendType) || other.extendType == extendType)&&(identical(other.scriptId, scriptId) || other.scriptId == scriptId)&&(identical(other.matchTarget, matchTarget) || other.matchTarget == matchTarget)&&(identical(other.order, order) || other.order == order)&&(identical(other.overrides, overrides) || other.overrides == overrides)&&const DeepCollectionEquality().equals(other.providerHeaders, _providerHeaders)&&(identical(other.sendDeviceHeaders, sendDeviceHeaders) || other.sendDeviceHeaders == sendDeviceHeaders));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.label, label) || other.label == label)&&(identical(other.currentGroupName, currentGroupName) || other.currentGroupName == currentGroupName)&&(identical(other.url, url) || other.url == url)&&(identical(other.ageSecretKey, ageSecretKey) || other.ageSecretKey == ageSecretKey)&&(identical(other.lastUpdateDate, lastUpdateDate) || other.lastUpdateDate == lastUpdateDate)&&(identical(other.autoUpdateDuration, autoUpdateDuration) || other.autoUpdateDuration == autoUpdateDuration)&&(identical(other.subscriptionInfo, subscriptionInfo) || other.subscriptionInfo == subscriptionInfo)&&(identical(other.autoUpdate, autoUpdate) || other.autoUpdate == autoUpdate)&&const DeepCollectionEquality().equals(other.selectedMap, _selectedMap)&&const DeepCollectionEquality().equals(other.unfoldSet, _unfoldSet)&&(identical(other.extendType, extendType) || other.extendType == extendType)&&(identical(other.scriptId, scriptId) || other.scriptId == scriptId)&&(identical(other.matchTarget, matchTarget) || other.matchTarget == matchTarget)&&(identical(other.order, order) || other.order == order)&&(identical(other.overrides, overrides) || other.overrides == overrides)&&const DeepCollectionEquality().equals(other.providerHeaders, _providerHeaders)&&(identical(other.sendDeviceHeaders, sendDeviceHeaders) || other.sendDeviceHeaders == sendDeviceHeaders)&&(identical(other.profileIdentity, profileIdentity) || other.profileIdentity == profileIdentity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,type,label,currentGroupName,url,ageSecretKey,lastUpdateDate,autoUpdateDuration,subscriptionInfo,autoUpdate,const DeepCollectionEquality().hash(_selectedMap),const DeepCollectionEquality().hash(_unfoldSet),extendType,scriptId,matchTarget,order,overrides,const DeepCollectionEquality().hash(_providerHeaders),sendDeviceHeaders]);
+    return Object.hashAll([runtimeType,id,type,label,currentGroupName,url,ageSecretKey,lastUpdateDate,autoUpdateDuration,subscriptionInfo,autoUpdate,const DeepCollectionEquality().hash(_selectedMap),const DeepCollectionEquality().hash(_unfoldSet),extendType,scriptId,matchTarget,order,overrides,const DeepCollectionEquality().hash(_providerHeaders),sendDeviceHeaders,profileIdentity]);
 }
 
 @override
 String toString() {
-    return 'Profile(id: $id, type: $type, label: $label, currentGroupName: $currentGroupName, url: $url, ageSecretKey: $ageSecretKey, lastUpdateDate: $lastUpdateDate, autoUpdateDuration: $autoUpdateDuration, subscriptionInfo: $subscriptionInfo, autoUpdate: $autoUpdate, selectedMap: $selectedMap, unfoldSet: $unfoldSet, extendType: $extendType, scriptId: $scriptId, matchTarget: $matchTarget, order: $order, overrides: $overrides, providerHeaders: $providerHeaders, sendDeviceHeaders: $sendDeviceHeaders)';
+    return 'Profile(id: $id, type: $type, label: $label, currentGroupName: $currentGroupName, url: $url, ageSecretKey: $ageSecretKey, lastUpdateDate: $lastUpdateDate, autoUpdateDuration: $autoUpdateDuration, subscriptionInfo: $subscriptionInfo, autoUpdate: $autoUpdate, selectedMap: $selectedMap, unfoldSet: $unfoldSet, extendType: $extendType, scriptId: $scriptId, matchTarget: $matchTarget, order: $order, overrides: $overrides, providerHeaders: $providerHeaders, sendDeviceHeaders: $sendDeviceHeaders, profileIdentity: $profileIdentity)';
 }
 
 
@@ -614,11 +904,11 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
   factory _$ProfileCopyWith(_Profile value, $Res Function(_Profile) _then) = __$ProfileCopyWithImpl;
 @override @useResult
 $Res call({
- int id, ProfileType type, String label, String? currentGroupName, String url, String ageSecretKey, DateTime? lastUpdateDate, Duration autoUpdateDuration, SubscriptionInfo? subscriptionInfo, bool autoUpdate, Map<String, String> selectedMap, Set<String> unfoldSet, ExtendType extendType, int? scriptId, String? matchTarget, int? order,@JsonKey(fromJson: ProfileOverrides.safeFromJson) ProfileOverrides overrides, Map<String, String> providerHeaders, bool sendDeviceHeaders
+ int id, ProfileType type, String label, String? currentGroupName, String url, String ageSecretKey, DateTime? lastUpdateDate, Duration autoUpdateDuration, SubscriptionInfo? subscriptionInfo, bool autoUpdate, Map<String, String> selectedMap, Set<String> unfoldSet, ExtendType extendType, int? scriptId, String? matchTarget, int? order,@JsonKey(fromJson: ProfileOverrides.safeFromJson) ProfileOverrides overrides, Map<String, String> providerHeaders, bool sendDeviceHeaders, ProfileIdentity profileIdentity
 });
 
 
-@override $SubscriptionInfoCopyWith<$Res>? get subscriptionInfo;@override $ProfileOverridesCopyWith<$Res> get overrides;
+@override $SubscriptionInfoCopyWith<$Res>? get subscriptionInfo;@override $ProfileOverridesCopyWith<$Res> get overrides;@override $ProfileIdentityCopyWith<$Res> get profileIdentity;
 
 }
 /// @nodoc
@@ -631,7 +921,7 @@ class __$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? label = null,Object? currentGroupName = freezed,Object? url = null,Object? ageSecretKey = null,Object? lastUpdateDate = freezed,Object? autoUpdateDuration = null,Object? subscriptionInfo = freezed,Object? autoUpdate = null,Object? selectedMap = null,Object? unfoldSet = null,Object? extendType = null,Object? scriptId = freezed,Object? matchTarget = freezed,Object? order = freezed,Object? overrides = null,Object? providerHeaders = null,Object? sendDeviceHeaders = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? label = null,Object? currentGroupName = freezed,Object? url = null,Object? ageSecretKey = null,Object? lastUpdateDate = freezed,Object? autoUpdateDuration = null,Object? subscriptionInfo = freezed,Object? autoUpdate = null,Object? selectedMap = null,Object? unfoldSet = null,Object? extendType = null,Object? scriptId = freezed,Object? matchTarget = freezed,Object? order = freezed,Object? overrides = null,Object? providerHeaders = null,Object? sendDeviceHeaders = null,Object? profileIdentity = null,}) {
   return _then(_Profile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -652,7 +942,8 @@ as String?,order: freezed == order ? _self.order : order // ignore: cast_nullabl
 as int?,overrides: null == overrides ? _self.overrides : overrides // ignore: cast_nullable_to_non_nullable
 as ProfileOverrides,providerHeaders: null == providerHeaders ? _self._providerHeaders : providerHeaders // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,sendDeviceHeaders: null == sendDeviceHeaders ? _self.sendDeviceHeaders : sendDeviceHeaders // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,profileIdentity: null == profileIdentity ? _self.profileIdentity : profileIdentity // ignore: cast_nullable_to_non_nullable
+as ProfileIdentity,
   ));
 }
 
@@ -676,6 +967,15 @@ $ProfileOverridesCopyWith<$Res> get overrides {
   
   return $ProfileOverridesCopyWith<$Res>(_self.overrides, (value) {
     return _then(_self.copyWith(overrides: value));
+  });
+}/// Create a copy of Profile
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProfileIdentityCopyWith<$Res> get profileIdentity {
+  
+  return $ProfileIdentityCopyWith<$Res>(_self.profileIdentity, (value) {
+    return _then(_self.copyWith(profileIdentity: value));
   });
 }
 }

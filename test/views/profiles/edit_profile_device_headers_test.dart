@@ -12,6 +12,16 @@ import '../../helpers/app_paths.dart';
 import '../../helpers/test_profiles.dart';
 import '../../widgets/edit_profile_focus_test.dart';
 
+class _TestDeviceIdentity extends DeviceIdentity {
+  @override
+  Future<Map<String, String>> headers() async => const {
+    hwidHeader: 'default-id',
+    deviceOsHeader: 'Windows',
+    deviceOsVersionHeader: '26H2',
+    deviceModelHeader: 'Desktop',
+  };
+}
+
 class _RecordingProfilesAction extends ProfilesAction {
   final updated = <Profile>[];
   final put = <Profile>[];
@@ -82,6 +92,70 @@ void main() {
     );
 
     expect(row(), findsNothing);
+  });
+
+  testWidgets('clearing an override is a draft until Edit is saved', (
+    tester,
+  ) async {
+    final original = deviceIdentity;
+    addTearDown(() => deviceIdentity = original);
+    deviceIdentity = _TestDeviceIdentity();
+    final profile =
+        Profile.normal(label: 'test', url: 'https://example.com/sub').copyWith(
+          profileIdentity: const ProfileIdentity(
+            hwid: 'custom',
+            deviceOs: 'Linux',
+          ),
+        );
+    final action = _RecordingProfilesAction();
+    await pumpEditProfile(
+      tester,
+      profile: profile,
+      overrides: [
+        profilesProvider.overrideWith(() => TestProfiles([profile])),
+        profilesActionProvider.overrideWith(() => action),
+      ],
+    );
+    final entry = find.text(currentAppLocalizations.profileIdentity);
+    await tester.ensureVisible(entry);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    Finder field(String title) => find.descendant(
+      of: find.widgetWithText(FormRow, title),
+      matching: find.byType(EditableText),
+    );
+    final l10n = currentAppLocalizations;
+    final hwid = field(l10n.profileIdentityHwid);
+    final version = field(l10n.profileIdentityOsVersion);
+    expect(find.text(l10n.reset), findsNothing);
+    expect(tester.widget<EditableText>(version).controller.text, '26H2');
+    expect(tester.widget<EditableText>(hwid).controller.text, 'custom');
+    await tester.enterText(hwid, '');
+    await tester.pumpAndSettle();
+    expect(tester.widget<EditableText>(hwid).controller.text, isEmpty);
+    expect(
+      find.descendant(
+        of: find.widgetWithText(FormRow, l10n.profileIdentityHwid),
+        matching: find.text(l10n.optional),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(version);
+    await tester.pumpAndSettle();
+    expect(tester.widget<EditableText>(hwid).controller.text, 'default-id');
+    await tester.enterText(hwid, 'temporary');
+    await tester.enterText(hwid, '');
+    await tester.tap(find.byTooltip(currentAppLocalizations.save));
+    await tester.pumpAndSettle();
+    expect(action.updated, isEmpty);
+    expect(action.put, isEmpty);
+    await tester.tap(find.byTooltip(currentAppLocalizations.save));
+    await tester.pump(commonDuration);
+    await tester.pumpAndSettle();
+    expect(
+      action.updated.single.profileIdentity,
+      const ProfileIdentity(deviceOs: 'Linux'),
+    );
   });
 
   testWidgets('turning it off saves the profile and fetches it again', (

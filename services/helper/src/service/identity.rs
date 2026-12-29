@@ -2,10 +2,10 @@ use std::path::Path;
 
 use once_cell::sync::Lazy;
 
-const STABLE_HELPER: &str = "FlClashXHelperService";
-const PRE_HELPER: &str = "FlClashXPreHelperService";
+const STABLE_HELPER: &str = "GooseNestFlClashXHelperService";
+const PRE_HELPER: &str = "GooseNestFlClashXPreHelperService";
 
-/// A pre-release ships this binary as `FlClashXPreHelperService`, and every
+/// A pre-release ships this binary as `GooseNestFlClashXPreHelperService`, and every
 /// name the Helper registers follows from that, so a stable and a pre-release
 /// install keep their own service, port key, unit and socket.
 static PRE: Lazy<bool> = Lazy::new(|| {
@@ -36,18 +36,18 @@ pub fn helper_name_for(pre: bool) -> &'static str {
 #[cfg(any(target_os = "linux", test))]
 pub fn linux_service_for(pre: bool) -> &'static str {
     if pre {
-        "flclashx-pre-helper"
+        "goosenest-flclashx-pre-helper"
     } else {
-        "flclashx-helper"
+        "goosenest-flclashx-helper"
     }
 }
 
 #[cfg(any(target_os = "linux", test))]
 pub fn linux_runtime_dir_for(pre: bool) -> &'static str {
     if pre {
-        "flclashx-pre"
+        "goosenest-flclashx-pre"
     } else {
-        "flclashx"
+        "goosenest-flclashx"
     }
 }
 
@@ -62,16 +62,18 @@ mod tests {
 
     #[test]
     fn names_follow_the_helper_binary() {
-        assert!(is_pre_helper(Path::new("FlClashXPreHelperService.exe")));
         assert!(is_pre_helper(Path::new(
-            "/opt/FlClashXPre/FlClashXPreHelperService"
+            "GooseNestFlClashXPreHelperService.exe"
+        )));
+        assert!(is_pre_helper(Path::new(
+            "/opt/GooseNestFlClashXPre/GooseNestFlClashXPreHelperService"
         )));
         assert!(!is_pre_helper(Path::new(
-            "/opt/FlClashX/FlClashXHelperService"
+            "/opt/GooseNestFlClashX/GooseNestFlClashXHelperService"
         )));
-        assert_eq!(helper_name_for(true), "FlClashXPreHelperService");
-        assert_eq!(helper_name_for(false), "FlClashXHelperService");
-        assert_eq!(linux_service_for(true), "flclashx-pre-helper");
-        assert_eq!(linux_runtime_dir_for(false), "flclashx");
+        assert_eq!(helper_name_for(true), "GooseNestFlClashXPreHelperService");
+        assert_eq!(helper_name_for(false), "GooseNestFlClashXHelperService");
+        assert_eq!(linux_service_for(true), "goosenest-flclashx-pre-helper");
+        assert_eq!(linux_runtime_dir_for(false), "goosenest-flclashx");
     }
 }

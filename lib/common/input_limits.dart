@@ -44,6 +44,11 @@ abstract final class TextInputLimits {
     ];
   }
 
+  static List<TextInputFormatter> deviceHeader() => [
+    FilteringTextInputFormatter.deny(RegExp(r'[\x00-\x1f\x7f]')),
+    LengthLimitingTextInputFormatter(255),
+  ];
+
   static List<TextInputFormatter> digitsOnly(int maxLength) {
     return [
       FilteringTextInputFormatter.digitsOnly,

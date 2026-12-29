@@ -408,7 +408,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# The bundle id comes from Channel.xcconfig, which setup.dart writes for\n# APP_ENV=pre; a build whose defines disagree would ship the wrong app.\n[ \"$CONFIGURATION\" = \"Debug\" ] && exit 0\nenv=pre\nfor define in $(echo \"$DART_DEFINES\" | tr ',' ' '); do\n  pair=$(echo \"$define\" | base64 --decode 2>/dev/null)\n  case \"$pair\" in APP_ENV=*) env=\"${pair#APP_ENV=}\" ;; esac\ndone\nexpected=com.follow.clashx\n[ \"$env\" = \"pre\" ] && expected=com.follow.clashx.pre\nif [ \"$PRODUCT_BUNDLE_IDENTIFIER\" != \"$expected\" ]; then\n  echo \"error: APP_ENV=$env needs bundle id $expected, not $PRODUCT_BUNDLE_IDENTIFIER; build with dart setup.dart macos --env $env\"\n  exit 1\nfi\n";
+			shellScript = "# The bundle id comes from Channel.xcconfig, which setup.dart writes for\n# APP_ENV=pre; a build whose defines disagree would ship the wrong app.\n[ \"$CONFIGURATION\" = \"Debug\" ] && exit 0\nenv=pre\nfor define in $(echo \"$DART_DEFINES\" | tr ',' ' '); do\n  pair=$(echo \"$define\" | base64 --decode 2>/dev/null)\n  case \"$pair\" in APP_ENV=*) env=\"${pair#APP_ENV=}\" ;; esac\ndone\nexpected=com.goosenest.flclashx\n[ \"$env\" = \"pre\" ] && expected=com.goosenest.flclashx.pre\nif [ \"$PRODUCT_BUNDLE_IDENTIFIER\" != \"$expected\" ]; then\n  echo \"error: APP_ENV=$env needs bundle id $expected, not $PRODUCT_BUNDLE_IDENTIFIER; build with dart setup.dart macos --env $env\"\n  exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -561,7 +561,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = FlClashX;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -695,13 +695,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = FlClashX;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.follow.clashx.debug;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goosenest.flclashx.debug;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -718,7 +718,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = FlClashX;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

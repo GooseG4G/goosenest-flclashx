@@ -115,7 +115,7 @@ List<String> macosUpdateArchs(List<String> archs, String osVersion) {
 String macosBundleOf(String executable) =>
     p.dirname(p.dirname(p.dirname(executable)));
 
-const _optDirs = ['/opt/FlClashX', '/opt/FlClashXPre'];
+const _optDirs = ['/opt/GooseNestFlClashX', '/opt/GooseNestFlClashXPre'];
 
 /// An AUR package unpacks the .deb under /usr/lib, where only pacman may
 /// replace it.

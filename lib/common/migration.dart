@@ -327,7 +327,4 @@ String? _getStoredDavPassword(Map<String, Object?>? configMap) {
   return password is String && password.isNotEmpty ? password : null;
 }
 
-final migration = Migration(
-  store: const _AppMigrationStore(),
-  importLegacy: importMacosLegacyConfig,
-);
+final migration = Migration(store: const _AppMigrationStore());

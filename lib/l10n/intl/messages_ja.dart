@@ -1166,6 +1166,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "プロファイルが変更されています。自動更新を無効にしますか？",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("端末情報"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage("端末モデル"),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage("端末の OS"),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage(
+      "OS バージョン",
+    ),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

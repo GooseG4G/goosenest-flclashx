@@ -1437,6 +1437,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Профиль изменён. Отключить автообновление?",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("Идентичность"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage(
+      "Модель устройства",
+    ),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage(
+      "ОС устройства",
+    ),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage(
+      "Версия ОС",
+    ),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

@@ -178,7 +178,7 @@ class Profiles extends _$Profiles {
   Future<void> _putLatest(Iterable<int> ids) async {
     for (final id in ids) {
       if (state.getProfile(id) case final profile?) {
-        await database.profiles.put(profile.toCompanion());
+        await database.profilesDao.save(profile);
       }
     }
   }

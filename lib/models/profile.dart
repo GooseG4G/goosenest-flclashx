@@ -22,6 +22,37 @@ int _validExpire(num seconds) =>
     seconds > 0 && seconds <= _maxExpireSeconds ? seconds.toInt() : 0;
 
 @freezed
+abstract class ProfileIdentity with _$ProfileIdentity {
+  const ProfileIdentity._();
+
+  const factory ProfileIdentity({
+    String? hwid,
+    String? deviceOs,
+    String? osVersion,
+    String? deviceModel,
+  }) = _ProfileIdentity;
+
+  factory ProfileIdentity.fromJson(Map<String, Object?> json) =>
+      _$ProfileIdentityFromJson(json);
+
+  static final _controlCharacters = RegExp(r'[\x00-\x1f\x7f]');
+
+  Map<String, String> applyTo(Map<String, String> defaults) => {
+    ...defaults,
+    for (final MapEntry(:key, :value) in {
+      hwidHeader: hwid,
+      deviceOsHeader: deviceOs,
+      deviceOsVersionHeader: osVersion,
+      deviceModelHeader: deviceModel,
+    }.entries)
+      if (value != null &&
+          value.trim().isNotEmpty &&
+          !value.contains(_controlCharacters))
+        key: value.trim(),
+  };
+}
+
+@freezed
 abstract class SubscriptionInfo with _$SubscriptionInfo {
   const factory SubscriptionInfo({
     @Default(0) int upload,
@@ -96,6 +127,7 @@ abstract class Profile with _$Profile {
 
     /// Whether downloads carry the device id headers a panel binds by.
     @Default(true) bool sendDeviceHeaders,
+    @Default(ProfileIdentity()) ProfileIdentity profileIdentity,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, Object?> json) =>
@@ -183,12 +215,14 @@ extension ProfileExtension on Profile {
     String url,
     String ageSecretKey,
     bool sendDeviceHeaders,
+    ProfileIdentity profileIdentity,
     int? lastUpdateSeconds,
   })
   get fileRevision => (
     url: url,
     ageSecretKey: ageSecretKey,
     sendDeviceHeaders: sendDeviceHeaders,
+    profileIdentity: profileIdentity,
     lastUpdateSeconds: switch (lastUpdateDate) {
       final date? => date.millisecondsSinceEpoch ~/ 1000,
       null => null,
@@ -222,7 +256,9 @@ extension ProfileExtension on Profile {
   }) async {
     fetch ??= request.getFileResponseForUrl;
     final sent = sendDeviceHeaders
-        ? await (deviceHeaders ?? deviceIdentity.headers)()
+        ? profileIdentity.applyTo(
+            await (deviceHeaders ?? deviceIdentity.headers)(),
+          )
         : const <String, String>{};
     final Object firstError;
     final StackTrace firstTrace;

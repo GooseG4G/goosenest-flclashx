@@ -7583,6 +7583,56 @@ class AppLocalizations {
     );
   }
 
+  /// `Identity`
+  String get profileIdentity {
+    return Intl.message(
+      'Identity',
+      name: 'profileIdentity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device OS`
+  String get profileIdentityDeviceOs {
+    return Intl.message(
+      'Device OS',
+      name: 'profileIdentityDeviceOs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OS version`
+  String get profileIdentityOsVersion {
+    return Intl.message(
+      'OS version',
+      name: 'profileIdentityOsVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device model`
+  String get profileIdentityDeviceModel {
+    return Intl.message(
+      'Device model',
+      name: 'profileIdentityDeviceModel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `HWID`
+  String get profileIdentityHwid {
+    return Intl.message(
+      'HWID',
+      name: 'profileIdentityHwid',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Send HWID`
   String get sendDeviceHeaders {
     return Intl.message(

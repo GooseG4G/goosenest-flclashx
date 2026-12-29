@@ -1147,6 +1147,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "프로필이 수정되었습니다. 자동 업데이트를 끄시겠습니까?",
     ),
     "profileHoursFigure": m64,
+    "profileIdentity": MessageLookupByLibrary.simpleMessage("기기 정보"),
+    "profileIdentityDeviceModel": MessageLookupByLibrary.simpleMessage("기기 모델"),
+    "profileIdentityDeviceOs": MessageLookupByLibrary.simpleMessage("기기 OS"),
+    "profileIdentityHwid": MessageLookupByLibrary.simpleMessage("HWID"),
+    "profileIdentityOsVersion": MessageLookupByLibrary.simpleMessage("OS 버전"),
     "profileLeftOfTotal": m65,
     "profileMinutesFigure": m66,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(

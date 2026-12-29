@@ -6,7 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 const _appName = 'FlClashX';
-const _bundleId = 'com.follow.clashx';
+const _bundleId = 'com.goosenest.flclashx';
 const _distDir = 'dist';
 
 const _allTargets = <String, String>{
@@ -183,8 +183,8 @@ String createPackageTargets(String platform, String? customTargets) {
 /// pre-release gets its own bundle id and name, so it installs beside the
 /// stable app; null for every other build, which goes without the file.
 String? macosChannelConfig(String env) => env == 'pre'
-    ? 'PRODUCT_BUNDLE_IDENTIFIER = com.follow.clashx.pre\n'
-          'APP_DISPLAY_NAME = $_appName Pre\n'
+    ? 'PRODUCT_BUNDLE_IDENTIFIER = $_bundleId.pre\n'
+          'APP_DISPLAY_NAME = GooseNest $_appName Pre\n'
     : null;
 
 /// What `macos/Runner/Configs/Arch.xcconfig` holds for [arch]: the one slice
@@ -195,7 +195,7 @@ String macosArchConfig(String arch) =>
 /// The `.app` name a DMG of [env] installs, kept apart from the stable one in
 /// `/Applications`.
 String macosBundleName(String env) =>
-    env == 'pre' ? '$_appName Pre.app' : '$_appName.app';
+    '${desktopIdentityOf(env).displayName}.app';
 
 /// The app and the Helper derive their system names from these executables'.
 class DesktopIdentity {
@@ -224,29 +224,29 @@ class DesktopIdentity {
 
 const stableDesktop = DesktopIdentity(
   pre: false,
-  executable: _appName,
-  helper: 'FlClashXHelperService',
-  displayName: _appName,
+  executable: 'GooseNestFlClashX',
+  helper: 'GooseNestFlClashXHelperService',
+  displayName: 'GooseNest FlClashX',
   bundleId: _bundleId,
-  packageName: 'flclashx',
-  installDir: _appName,
-  helperUnit: 'flclashx-helper',
-  windowsDataDir: r'com.follow\clashx',
+  packageName: 'goosenest-flclashx',
+  installDir: 'GooseNestFlClashX',
+  helperUnit: 'goosenest-flclashx-helper',
+  windowsDataDir: r'com.goosenest\flclashx',
 );
 
 const preDesktop = DesktopIdentity(
   pre: true,
-  executable: 'FlClashXPre',
-  helper: 'FlClashXPreHelperService',
-  displayName: '$_appName Pre',
+  executable: 'GooseNestFlClashXPre',
+  helper: 'GooseNestFlClashXPreHelperService',
+  displayName: 'GooseNest FlClashX Pre',
   bundleId: '$_bundleId.pre',
-  packageName: 'flclashx-pre',
-  installDir: 'FlClashXPre',
-  helperUnit: 'flclashx-pre-helper',
-  windowsDataDir: r'com.follow\clashx.pre',
+  packageName: 'goosenest-flclashx-pre',
+  installDir: 'GooseNestFlClashXPre',
+  helperUnit: 'goosenest-flclashx-pre-helper',
+  windowsDataDir: r'com.goosenest\flclashx.pre',
 );
 
-const _preWindowsAppId = '3B6E2F0A-9C41-4D57-8A2E-7F1D5C0B9E63';
+const _preWindowsAppId = 'CF770437-6756-482A-8A06-B1815491EBCC';
 
 DesktopIdentity desktopIdentityOf(String env) =>
     env == 'pre' ? preDesktop : stableDesktop;
@@ -660,7 +660,10 @@ Future<void> _packageWindows(
   );
   var bundle = built;
   if (identity.pre) {
-    requireChannelMarker(p.join(built, '$_appName.exe'), utf16le('clashx.pre'));
+    requireChannelMarker(
+      p.join(built, '${stableDesktop.executable}.exe'),
+      utf16le('flclashx.pre'),
+    );
     bundle = p.join(build.rootDir, 'build', 'windows', winArch, 'pre_bundle');
     if (Directory(bundle).existsSync()) {
       Directory(bundle).deleteSync(recursive: true);
@@ -774,7 +777,7 @@ String renderInnoSetup(
         : (config['executable_name'] ?? '$_appName.exe') as String,
     'HELPER_SERVICE': identity.helper,
     'USER_DATA_DIR': identity.windowsDataDir,
-    'ADOPT_LEGACY': identity.pre ? 'False' : 'True',
+    'ADOPT_LEGACY': 'False',
     'LANGUAGES': languages.join('\n'),
     'RUN_FLAGS': privileges == 'admin' ? 'runascurrentuser' : '',
     'CLEAR_PROXY_SCRIPT': p.join(
@@ -816,7 +819,7 @@ Future<void> _packageLinux(
   );
   if (identity.pre) {
     requireChannelMarker(
-      p.join(bundle, _appName),
+      p.join(bundle, stableDesktop.executable),
       utf8.encode(identity.bundleId),
     );
   }
@@ -850,7 +853,7 @@ String desktopEntry(
     if (list('categories').isNotEmpty)
       'Categories=${list('categories').join(';')};',
     if (list('keywords').isNotEmpty) 'Keywords=${list('keywords').join(';')};',
-    if (list('supported_mime_type').isNotEmpty)
+    if (!identity.pre && list('supported_mime_type').isNotEmpty)
       'MimeType=${list('supported_mime_type').join(';')};',
     'StartupNotify=${config['startup_notify'] ?? true}',
     if (config['startup_wm_class'] != null)

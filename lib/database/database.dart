@@ -25,6 +25,7 @@ part 'scripts.dart';
 @DriftDatabase(
   tables: [
     Profiles,
+    ProfileIdentities,
     Scripts,
     Rules,
     DisabledRules,
@@ -53,7 +54,7 @@ class Database extends _$Database {
   Database([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 23;
+  int get schemaVersion => 24;
 
   static LazyDatabase _openConnection() {
     return LazyDatabase(() async {
@@ -122,6 +123,9 @@ class Database extends _$Database {
         }
         if (from < 23) {
           await _createTableIfMissing(m, ipQualities);
+        }
+        if (from < 24) {
+          await _createTableIfMissing(m, profileIdentities);
         }
       }),
       beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
@@ -450,10 +454,7 @@ class Database extends _$Database {
           iconSetsDao.setAllWithBatch(b, iconSets);
           return;
         }
-        profilesDao.putAllWithBatch(
-          b,
-          profiles.map((item) => item.toCompanion()),
-        );
+        profilesDao.saveWithBatch(b, profiles);
         scriptsDao.putAllWithBatch(b, scripts);
         rulesDao.putAllWithBatch(b, rules, disabledRules);
         proxyGroupsDao.putAllWithBatch(b, proxyGroups);

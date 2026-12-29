@@ -11,8 +11,8 @@ import 'print.dart';
 import 'system.dart';
 
 const _channelId = 'subscription';
-const _windowsGuid = 'd1075ef0-c7d2-42bc-8f5c-c79bdf4d2c24';
-const _windowsPreGuid = '6f1c3a52-8e47-4d0b-9b6e-2a5d7c9e41f8';
+const _windowsGuid = '206977bd-fb59-43dc-997c-8df9c0640178';
+const _windowsPreGuid = '7756380b-05a6-4620-8258-ebf8f95dfb27';
 
 /// Notifications in the system tray or shade, with a link opened on tap.
 class SystemNotifications implements NotificationPort {
@@ -39,7 +39,9 @@ class SystemNotifications implements NotificationPort {
           linux: const LinuxInitializationSettings(defaultActionName: 'Open'),
           windows: WindowsInitializationSettings(
             appName: appSystemName,
-            appUserModelId: isPreDesktopApp ? '$packageName.pre' : packageName,
+            appUserModelId: isPreDesktopApp
+                ? '$desktopBundleId.pre'
+                : desktopBundleId,
             guid: isPreDesktopApp ? _windowsPreGuid : _windowsGuid,
           ),
         ),
